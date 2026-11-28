@@ -71,9 +71,6 @@ routeSignals:
 dataCategory: data
 stableRouteBadge: stable route
 dataEntries:
-  steamAchievements:
-    title: Steam 成就頁面
-    description: 供開發者瀏覽的成就目錄、圖示預覽和穩定公開路徑。
   indexCatalog:
     title: 目錄索引 JSON
     description: 公開索引目錄與狀態中繼資料。
@@ -83,9 +80,6 @@ dataEntries:
   liveBroadcast:
     title: 直播入口 JSON
     description: 站內直播入口與公開直播中繼資料。
-  steamAchievementsJson:
-    title: Steam 成就 JSON
-    description: Steamworks 後台設定用的成就清單、里程碑參數與圖示路徑。
   design:
     title: 設計目錄 JSON
     description: awesome-design-md 的公開目錄入口。

@@ -77,7 +77,7 @@ test('hagilight-core promotion parser accepts every published promote entry', re
 });
 
 test('steam published JSON does not carry promote image fallback chains', requiresFreshBuild, async () => {
-  for (const file of ['steam/index.json', 'steam/achievements.json']) {
+  for (const file of ['steam/index.json']) {
     const payload = JSON.parse(await readFile(path.join(buildRoot, file), 'utf8'));
 
     assert.equal(containsKey(payload, 'sources'), false, file);

@@ -71,9 +71,6 @@ routeSignals:
 dataCategory: "data"
 stableRouteBadge: "stable route"
 dataEntries:
-  steamAchievements:
-    title: "Steam achievements page"
-    description: "Achievement catalog, icon preview, and stable public route for developer review."
   indexCatalog:
     title: "Catalog index JSON"
     description: "Public index catalog and status metadata."
@@ -83,9 +80,6 @@ dataEntries:
   liveBroadcast:
     title: "Live broadcast JSON"
     description: "Public live-entry metadata for the site."
-  steamAchievementsJson:
-    title: "Steam achievements JSON"
-    description: "Steamworks achievement list, milestone parameters, and icon paths."
   design:
     title: "Design catalog JSON"
     description: "Public catalog entry for awesome-design-md."

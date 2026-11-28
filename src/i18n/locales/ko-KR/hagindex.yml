@@ -71,9 +71,6 @@ routeSignals:
 dataCategory: data
 stableRouteBadge: stable route
 dataEntries:
-  steamAchievements:
-    title: Steam 업적 페이지
-    description: 개발자 검토용 업적 카탈로그, 아이콘 미리보기, 안정적인 공개 경로.
   indexCatalog:
     title: 카탈로그 색인 JSON
     description: 공개 색인 카탈로그와 상태 메타데이터.
@@ -83,9 +80,6 @@ dataEntries:
   liveBroadcast:
     title: 라이브 방송 JSON
     description: 사이트의 라이브 진입점에 대한 공개 메타데이터.
-  steamAchievementsJson:
-    title: Steam 업적 JSON
-    description: Steamworks 업적 목록, 마일스톤 매개변수, 아이콘 경로.
   design:
     title: 디자인 카탈로그 JSON
     description: awesome-design-md의 공개 카탈로그 진입점.

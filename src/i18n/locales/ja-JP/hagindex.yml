@@ -71,9 +71,6 @@ routeSignals:
 dataCategory: data
 stableRouteBadge: stable route
 dataEntries:
-  steamAchievements:
-    title: Steam 実績ページ
-    description: 開発者向けの実績カタログ、アイコンプレビュー、安定した公開ルート。
   indexCatalog:
     title: カタログインデックス JSON
     description: 公開インデックスのカタログとステータスメタデータ。
@@ -83,9 +80,6 @@ dataEntries:
   liveBroadcast:
     title: ライブ配信 JSON
     description: サイトのライブ入口に関する公開メタデータ。
-  steamAchievementsJson:
-    title: Steam 実績 JSON
-    description: Steamworks の実績リスト、マイルストーンのパラメーター、アイコンのパス。
   design:
     title: デザインカタログ JSON
     description: awesome-design-md の公開カタログ入口。

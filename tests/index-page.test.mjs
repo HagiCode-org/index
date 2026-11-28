@@ -18,10 +18,8 @@ test('homepage renders the portal shell and canonical site destinations from the
   assert.match(homepage, /查看目录 JSON/);
   assert.match(homepage, /稳定入口/);
   assert.match(homepage, /Promoto 展示台/);
-  assert.match(homepage, /Steam 成就页面/);
-  assert.match(homepage, /\/steam\/achievements\//);
-  assert.match(homepage, /Steam 成就 JSON/);
-  assert.match(homepage, /\/steam\/achievements\.json/);
+  assert.doesNotMatch(homepage, /Steam 成就/);
+  assert.doesNotMatch(homepage, /\/steam\/achievements/);
   assert.doesNotMatch(homepage, /联系与社区/);
   assert.doesNotMatch(homepage, /打开 about JSON/);
 
@@ -38,7 +36,6 @@ test('human-readable pages use only the shared HagiLight footer and promotion sh
     ['desktop/history/index.html', 'https://index.hagicode.com/desktop/history/'],
     ['server/history/index.html', 'https://index.hagicode.com/server/history/'],
     ['promoto/index.html', 'https://index.hagicode.com/promoto'],
-    ['steam/achievements/index.html', 'https://index.hagicode.com/steam/achievements/'],
   ];
 
   for (const [filePath, canonicalUrl] of pages) {

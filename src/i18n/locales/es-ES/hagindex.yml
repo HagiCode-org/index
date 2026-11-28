@@ -71,9 +71,6 @@ routeSignals:
 dataCategory: data
 stableRouteBadge: stable route
 dataEntries:
-  steamAchievements:
-    title: Página de logros de Steam
-    description: Catálogo de logros, vista previa de iconos y ruta pública estable para la revisión de desarrolladores.
   indexCatalog:
     title: JSON del índice del catálogo
     description: Catálogo de índices públicos y metadatos de estado.
@@ -83,9 +80,6 @@ dataEntries:
   liveBroadcast:
     title: JSON de transmisión en vivo
     description: Metadatos públicos de las entradas en vivo del sitio.
-  steamAchievementsJson:
-    title: JSON de logros de Steam
-    description: Lista de logros de Steamworks, parámetros de hitos y rutas de iconos.
   design:
     title: JSON del catálogo de diseño
     description: Entrada pública del catálogo de awesome-design-md.
