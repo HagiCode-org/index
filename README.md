@@ -28,8 +28,7 @@
 | `/secondary-professions/index.json` | 系统默认副职业目录 |
 | `/about.json` | HagiCode 对外联系渠道、社区入口与二维码资源 |
 | `/design.json` | awesome-design-md 主题目录、README 截图预览与上游文档链接 |
-| `/steam/index.json` | HagiCode 本体、DLC 与 Steam 成就的共享数据集 |
-| `/steam/achievements.json` | Steamworks 成就 API 名、双语文案、里程碑参数与图标路径 |
+| `/steam/index.json` | HagiCode 本体与 DLC 的共享数据集 |
 | `/promote.json` | 跨站点复用的促销启停数据 |
 | `/promote_content.json` | 10 种语言的促销标题、描述与跳转链接，见下文图片 fallback 链 |
 
@@ -61,7 +60,7 @@
 - 客户端规则：按 `sources` 的顺序逐项检查，取第一个自己能解码的 `type`，请求它的 `src`。原图即使在 AVIF/WebP 可用时也保留在最后一项，作为最后的回退。
 - 路径解析：`src` 是根相对路径（以 `/_astro/` 开头），必须相对于提供该 JSON 的源站 `https://index.hagicode.com` 解析，例如 `new URL(src, 'https://index.hagicode.com')`。不要把它直接当作当前页面域名下的路径使用。
 - 兼容性：`image.sources` 是附加字段。`id`、`title`、`description`、`cta`、`link`、`targetPlatform`，以及 `image` 中原有的 `src`、`width`、`height`、`format`、`alt` 均不变。
-- Steam 数据（`/steam/index.json`、`/steam/achievements.json`）不包含 `sources`。
+- Steam 数据（`/steam/index.json`）不包含 `sources`。
 
 ## 版本历史页面
 
