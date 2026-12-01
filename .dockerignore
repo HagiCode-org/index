@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.astro
+.astro-test
+.astro-validate
+src/i18n/generated-locales
+# 子模块工作区副本: 构建只用 docker/vendor/awesome-design-md 快照。
+vendor/awesome-design-md
