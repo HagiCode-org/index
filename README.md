@@ -103,3 +103,30 @@
 其中：
 
 - `historyPagePath` 当前固定用于 `server-packages` → `/server/history/`、`desktop-packages` → `/desktop/history/`
+
+## 开发与测试
+
+环境要求 Node.js 24 及以上。pnpm 版本由 `package.json` 的 `packageManager` 固定，先执行一次 `corepack enable`。
+
+```bash
+pnpm install
+pnpm run dev          # 本地开发服务，监听 ${PORT_INDEX:-31266}
+pnpm run build        # 生成 dist/ 静态产物并校验 JSON 路由
+pnpm test             # 基于 .astro-test 构建运行 tests/ 下的 node --test 套件
+pnpm run validate     # 构建到 .astro-validate/ 并校验已发布 JSON
+pnpm run i18n:check   # 检查本地化资源
+pnpm run typecheck    # astro check
+```
+
+## 目录
+
+- `src/pages/`：Astro 路由，包括 JSON 路由、数据页与版本历史页
+- `src/data/public/`：已发布 JSON 的源文件，例如 `index-catalog.json`
+- `src/i18n/`：本地化源文件与元数据
+- `scripts/`：JSON 压缩、校验与生成脚本
+- `tests/`：`node --test` 测试套件
+- `docs/`：已发布文件的契约文档
+
+## 许可证
+
+本仓库未附带 LICENSE 文件，`package.json` 标记为 `private`，未声明许可证。
