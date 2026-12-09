@@ -31,6 +31,9 @@
 | `/steam/index.json` | HagiCode 本体与 DLC 的共享数据集 |
 | `/promote.json` | 跨站点复用的促销启停数据 |
 | `/promote_content.json` | 10 种语言的促销标题、描述与跳转链接，见下文图片 fallback 链 |
+| `/legal-documents.json` | 法律文档目录，供 HagiCode Desktop 读取，契约见 `docs/legal-documents-contract.md` |
+| `/live-broadcast.json` | 直播时间安排与时区信息 |
+| `/tips-<locale>.json` | 10 种语言的提示文案（如 `/tips-zh-CN.json`） |
 
 ## /promote_content.json 图片 fallback 链
 
