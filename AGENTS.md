@@ -56,6 +56,7 @@ Requires Node.js 24+. `build`, `validate` and `test` first run `prepare:generate
 - Change localized copy in the YAML sources, then run `pnpm run i18n:generate` and `pnpm run i18n:check`; never edit `src/i18n/generated-locales/`.
 - Every `src/data/public/promote.json` entry needs a non-empty `platforms` array (`web` / `hagicode`); take items offline with `on: false`, not by clearing `platforms`.
 - Footer and site-level promotion come from HagiLight packages; do not duplicate them locally.
+- Git: workflow form `local-hub-source-2way` (see `hagi:repo-workflow`). Commit on `main`, run `git pull --rebase origin main`, then `git push origin main` to the NAS hub. A bot also commits to GitHub's `main` (`index-file-sync.yml`, every 5 minutes), and `.gitea/workflows/sync-main-2way.yml` merges both ways every 30 minutes. After a relay conflict, merge GitHub's `main` into the clone, fix it, and push to `origin`. Never force-push, and never push to the GitHub remote yourself.
 
 ## References
 
