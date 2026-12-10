@@ -23,6 +23,7 @@ pnpm run validate
 pnpm run i18n:check
 pnpm run i18n:audit            # hagi18n audit/report/doctor/sync/prune (config: hagi18n.yaml; sync/prune have :write variants)
 pnpm run typecheck
+pnpm run check:registry
 pnpm run sync:index
 pnpm run sync:secondary-professions
 pnpm run sync:character-templates

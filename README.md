@@ -119,6 +119,7 @@ pnpm test             # 基于 .astro-test 构建运行 tests/ 下的 node --tes
 pnpm run validate     # 构建到 .astro-validate/ 并校验已发布 JSON
 pnpm run i18n:check   # 检查本地化资源
 pnpm run typecheck    # astro check
+pnpm run check:registry  # 检查 lockfile 与追踪文件中没有镜像地址(CI 同样运行)
 ```
 
 ## 目录
