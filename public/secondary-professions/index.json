@@ -1,9 +1,41 @@
 {
-  "version": "2026.11.25.1",
-  "publishedAt": "2026-11-25T12:00:00.000Z",
+  "version": "2026.12.11.1",
+  "publishedAt": "2026-12-11T12:00:00.000Z",
   "title": "Secondary Profession Catalog",
   "description": "Stable default secondary profession catalog published for backend startup loading and bundled fallback sync.",
   "items": [
+    {
+      "id": "secondary-gpt-6-3-astra",
+      "name": "GPT 6.3 Astra",
+      "family": "gpt",
+      "preferenceGroup": "gpt",
+      "primaryProfessionId": null,
+      "icon": null,
+      "sourceLabel": "hero.professionCopy.sources.aiProvidersCodexCliModel",
+      "sortOrder": 1,
+      "compatiblePrimaryFamilies": [
+        "antigravity",
+        "claude",
+        "codebuddy",
+        "codex",
+        "copilot",
+        "deepagents",
+        "dsh",
+        "gemini",
+        "hermes",
+        "junie",
+        "kimi",
+        "kiro",
+        "omp",
+        "opencode",
+        "pi",
+        "qoder"
+      ],
+      "defaultParameters": {
+        "model": "gpt-6.3-astra"
+      },
+      "fieldConstraints": []
+    },
     {
       "id": "secondary-gpt-6-2-astra",
       "name": "GPT 6.2 Astra",
