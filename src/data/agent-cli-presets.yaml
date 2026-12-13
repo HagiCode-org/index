@@ -335,3 +335,26 @@
     executablePath: "agy"
     arguments: ""
     authenticationMethod: ""
+- Id: "profession-grok"
+  Name: "Grok Build"
+  Family: "grok"
+  Icon: "executor-avatar:Grok"
+  SourceLabel: "hero.catalogCopy.sources.aiProvidersGrokCli"
+  ProviderType: "GrokCli"
+  BuiltInSkillsReasonCode: "prepared_plugin_dir"
+  SortOrder: 65
+  DefaultEnabled: false
+  IsBeta: false
+  # Mirrors repos/hagicode-core agent-cli-presets.yaml. resume is not declared: session/load resume is not yet verified.
+  Features:
+    - "chat"
+    - "image"
+    - "ask_user_question"
+    - "steer"
+    - "built_in_skills"
+    - "self_evolution_skills"
+    - "magpie"
+    - "task_agent_family"
+  DefaultParameters:
+    executablePath: "grok"
+    arguments: ""
