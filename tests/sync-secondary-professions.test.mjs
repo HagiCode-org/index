@@ -7,7 +7,10 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { readAgentCliFamilies, syncSecondaryProfessions } from '../scripts/sync-secondary-professions.mjs';
 
 const presetText = await readFile(new URL('../src/data/agent-cli-presets.yaml', import.meta.url), 'utf8');
-const ALL_AGENT_CLI_FAMILIES = readAgentCliFamilies(presetText).sort();
+const PRESET_AGENT_CLI_FAMILIES = readAgentCliFamilies(presetText).sort();
+// The Grok CLI takes only its own native models, so generic entries list every CLI except it.
+const NATIVE_ONLY_FAMILIES = ['grok'];
+const ALL_AGENT_CLI_FAMILIES = PRESET_AGENT_CLI_FAMILIES.filter((family) => !NATIVE_ONLY_FAMILIES.includes(family));
 
 function stableJson(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
@@ -191,6 +194,34 @@ test('syncSecondaryProfessions rejects a non-pinned entry that omits an agent CL
   await assert.rejects(syncSecondaryProfessions(syncOptions), /must list agent CLI family 'kimi'/);
 });
 
+test('syncSecondaryProfessions rejects a non-Grok entry that lists the Grok CLI', async (t) => {
+  const { syncOptions } = await setupSync(t, 'secondary-professions-grok-foreign-', {
+    items: [makeItem({ compatiblePrimaryFamilies: [...ALL_AGENT_CLI_FAMILIES, 'grok'] })],
+    families: PRESET_AGENT_CLI_FAMILIES,
+  });
+  await assert.rejects(syncSecondaryProfessions(syncOptions), /must not list agent CLI family 'grok'/);
+});
+
+test('syncSecondaryProfessions rejects a Grok entry that lists another CLI', async (t) => {
+  const { syncOptions } = await setupSync(t, 'secondary-professions-grok-wide-', {
+    items: [makeItem({ id: 'secondary-grok-4-7-medium', family: 'grok', compatiblePrimaryFamilies: ['grok', 'codex'] })],
+    families: PRESET_AGENT_CLI_FAMILIES,
+  });
+  await assert.rejects(syncSecondaryProfessions(syncOptions), /must list only 'grok'/);
+});
+
+test('syncSecondaryProfessions accepts a native Grok entry pinned to the Grok CLI', async (t) => {
+  const { syncOptions } = await setupSync(t, 'secondary-professions-grok-native-', {
+    items: [
+      makeItem(),
+      makeItem({ id: 'secondary-grok-4-7-medium', family: 'grok', compatiblePrimaryFamilies: ['grok'], defaultParameters: { model: 'grok-4.7-medium' } }),
+    ],
+    families: PRESET_AGENT_CLI_FAMILIES,
+  });
+  const result = await syncSecondaryProfessions(syncOptions);
+  assert.equal(result.itemCount, 2);
+});
+
 test('syncSecondaryProfessions rejects an unexpected pin on a non-fusion entry', async (t) => {
   const { syncOptions } = await setupSync(t, 'secondary-professions-pin-', {
     items: [makeItem({ id: 'secondary-kimi-k2-5', compatiblePrimaryFamilies: ['kimi'] })],
@@ -237,11 +268,13 @@ test('every selectable catalog entry declares a launch model and a valid prefere
     assert.ok(groups.has(item.preferenceGroup), `${item.id} has invalid group ${item.preferenceGroup}`);
     if (item.id === 'secondary-copilot-fusion') {
       assert.deepEqual(item.compatiblePrimaryFamilies, ['copilot']);
+    } else if (item.family === 'grok') {
+      assert.deepEqual(item.compatiblePrimaryFamilies, ['grok'], `${item.id} must list only the Grok CLI`);
     } else {
       assert.deepEqual([...item.compatiblePrimaryFamilies].sort(), ALL_AGENT_CLI_FAMILIES, `${item.id} is not listed for every agent CLI family`);
     }
   }
-  assert.equal(sourceCatalog.items.filter((item) => item.id !== 'secondary-copilot-fusion' && item.preferenceGroup === 'other').length, 7);
+  assert.equal(sourceCatalog.items.filter((item) => item.id !== 'secondary-copilot-fusion' && item.family !== 'grok' && item.preferenceGroup === 'other').length, 7);
 });
 
 test('published catalog and bundled fallback list the same model ids and compatible families', async () => {

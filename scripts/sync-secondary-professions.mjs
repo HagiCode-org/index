@@ -19,6 +19,10 @@ const retiredReferencePattern = /reasonix/i;
 const preferenceGroups = Object.freeze(['claude', 'claude-compatible', 'gpt', 'other']);
 // The only entry allowed to omit agent CLI families. Any other pin is rejected.
 const pinnedEntryIds = Object.freeze(['secondary-copilot-fusion']);
+// Agent CLIs that take only their own native model ids. The Grok CLI rejects a bare id such as 'claude-sonnet-5-5'
+// ("Cannot use this model ... Available models: grok-4.7-medium, ..."), so a model of another family never lists these
+// CLIs, and a model of the CLI's own family lists only that CLI. Gateway-routed models reach it through Magpie rows instead.
+const nativeOnlyPrimaryFamilies = Object.freeze(['grok']);
 
 const catalogEntryTemplate = Object.freeze({
   id: catalogEntryId,
@@ -167,7 +171,25 @@ function normalizeItem(item, index) {
 
 function assertFamilyCoverage(items, agentCliFamilies) {
   for (const item of items) {
-    const missing = agentCliFamilies.filter((family) => !item.compatiblePrimaryFamilies.includes(family));
+    // A native-only CLI is never part of the "every CLI" rule: it takes only the models of its own family.
+    const generalFamilies = agentCliFamilies.filter((family) => !nativeOnlyPrimaryFamilies.includes(family));
+    const nativeFamily = nativeOnlyPrimaryFamilies.find((family) => family === item.family.toLowerCase());
+
+    if (nativeFamily) {
+      assert(
+        item.compatiblePrimaryFamilies.length === 1 && item.compatiblePrimaryFamilies[0] === nativeFamily,
+        `${item.id} is a native ${nativeFamily} model and must list only '${nativeFamily}' in compatiblePrimaryFamilies.`,
+      );
+      continue;
+    }
+
+    const nativeOnlyListed = item.compatiblePrimaryFamilies.find((family) => nativeOnlyPrimaryFamilies.includes(family));
+    assert(
+      !nativeOnlyListed,
+      `${item.id} must not list agent CLI family '${nativeOnlyListed}': that CLI accepts only its own native models.`,
+    );
+
+    const missing = generalFamilies.filter((family) => !item.compatiblePrimaryFamilies.includes(family));
     if (pinnedEntryIds.includes(item.id)) {
       assert(missing.length > 0, `${item.id} must stay pinned to fewer agent CLI families.`);
       continue;
