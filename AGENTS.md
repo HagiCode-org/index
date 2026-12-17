@@ -39,6 +39,7 @@ Requires Node.js 24+. `build`, `validate` and `test` first run `prepare:generate
 - `src/pages/`: Astro routes
 - `src/data/public/`: source-of-truth JSON assets (index-catalog.json)
 - `src/data/sites-catalog.json`: internal portal site catalog, read only by the homepage; not published
+- `src/data/secondary-professions.catalog.json` + `src/data/agent-cli-presets.yaml`: inputs of `sync:secondary-professions`, which writes `public/secondary-professions/index.json` (the script asserts agent CLI family coverage from the presets file)
 - `scripts/`: JSON minification, validation, and generation helpers
 - `public/`: static assets published alongside built JSON; `presets/`, `agent-templates/`, `character-templates/` and `secondary-professions/` are synced mirrors/generated output, not hand-edited sources
 - `src/i18n/`: `locale-metadata.ts` (10 published-content locales) and YAML under `locales/<locale>/`; `generated-locales/` is generated and gitignored
