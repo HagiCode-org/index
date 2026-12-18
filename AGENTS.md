@@ -24,6 +24,7 @@ pnpm run i18n:check
 pnpm run i18n:audit            # hagi18n audit/report/doctor/sync/prune (config: hagi18n.yaml; sync/prune have :write variants)
 pnpm run typecheck
 pnpm run check:registry
+pnpm run test:registry
 pnpm run sync:index
 pnpm run sync:secondary-professions
 pnpm run sync:character-templates
@@ -48,6 +49,7 @@ Requires Node.js 24+. `build`, `validate` and `test` first run `prepare:generate
 - `src/pages/steam/`: Steam JSON route (`/steam/index.json`), fed by `src/data/steam-source.ts` and `src/assets/steam/`; the achievements page, its JSON route and the achievement data were removed
 - `src/assets/promote/generated/`: textless generated key art for `promote.json` entries (imported by `src/data/promote-content-metadata.ts`); `recipes.json` there records the generation recipe, so change art by editing the recipe rather than hand-editing the images. Every promotional image pairs one predefined Agent Girl (look from `steam-metadata`'s `agent-girls.json`, kept whole) with the entry's theme and is rendered with Codex (`img-gen --provider codex`; it ignores the seed, so judge by eye)
 - `docs/legal-documents-contract.md`: contract for the published `legal-documents.json` (consumed by HagiCode Desktop)
+- `Dockerfile` + `docker/vendor/awesome-design-md/`: Coolify image. It builds from a committed snapshot of the submodule, not from the working copy (`.dockerignore` excludes `vendor/awesome-design-md`). When the submodule pointer changes, redo the snapshot and `VENDOR_SHA` as described in the Dockerfile header, or the image build fails
 
 ## Agent Guidelines
 
@@ -68,5 +70,6 @@ Requires Node.js 24+. `build`, `validate` and `test` first run `prepare:generate
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile; do not commit `package-lock.json`.
 - Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists the dependencies whose install scripts may run (reviewed individually, `false` means reviewed and denied); review any new dependency that has an install script and add it there.
+- Dependency overrides (the security pins, e.g. `vite@^8.0.0`) also live in `pnpm-workspace.yaml` under `overrides`; pnpm 12 reads them from `pnpm-workspace.yaml`, not from `package.json`.
 - A local registry mirror belongs in `~/.npmrc` only. Never commit a `registry=` line or a mirror URL; `pnpm run check:registry` (also run in CI) fails on any non-`registry.npmjs.org` `tarball` in the lockfile and on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package instead of hoisting it.

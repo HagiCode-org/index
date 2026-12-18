@@ -113,6 +113,7 @@
 
 ```bash
 pnpm install
+git submodule update --init --recursive   # build / test / validate 需要 vendor/awesome-design-md
 pnpm run dev          # 本地开发服务，监听 ${PORT_INDEX:-31266}
 pnpm run build        # 生成 dist/ 静态产物并校验 JSON 路由
 pnpm test             # 基于 .astro-test 构建运行 tests/ 下的 node --test 套件
@@ -130,6 +131,8 @@ pnpm run check:registry  # 检查 lockfile 与追踪文件中没有镜像地址(
 - `scripts/`：JSON 压缩、校验与生成脚本
 - `tests/`：`node --test` 测试套件
 - `docs/`：已发布文件的契约文档
+- `vendor/awesome-design-md`：git 子模块，`/design.json` 主题目录的上游来源
+- `Dockerfile` 与 `docker/`：Coolify 部署镜像（pnpm 构建，nginx 提供 `dist/`）
 
 ## 许可证
 
