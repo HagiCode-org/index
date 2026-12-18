@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.13.1",
-  "publishedAt": "2026-12-13T09:00:00.000Z",
+  "version": "2026.12.18.1",
+  "publishedAt": "2026-12-18T12:00:00.000Z",
   "title": "Secondary Profession Catalog",
   "description": "Stable default secondary profession catalog published for backend startup loading and bundled fallback sync.",
   "items": [
@@ -1209,8 +1209,8 @@
       }
     },
     {
-      "id": "secondary-antigravity-gemini-4-hydrogen-xhigh",
-      "name": "Gemini 4 Hydrogen (XHigh)",
+      "id": "secondary-antigravity-gemini-helium",
+      "name": "Gemini Helium",
       "family": "gemini",
       "preferenceGroup": "other",
       "sourceLabel": "hero.professionCopy.sources.aiProvidersAntigravityCliModel",
@@ -1234,12 +1234,12 @@
         "qoder"
       ],
       "defaultParameters": {
-        "model": "gemini-4-hydrogen-xhigh"
+        "model": "gemini-helium"
       }
     },
     {
-      "id": "secondary-antigravity-gemini-4-hydrogen-high",
-      "name": "Gemini 4 Hydrogen (High)",
+      "id": "secondary-antigravity-gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
       "family": "gemini",
       "preferenceGroup": "other",
       "sourceLabel": "hero.professionCopy.sources.aiProvidersAntigravityCliModel",
@@ -1263,12 +1263,12 @@
         "qoder"
       ],
       "defaultParameters": {
-        "model": "gemini-4-hydrogen-high"
+        "model": "gemini-4-hydrogen"
       }
     },
     {
-      "id": "secondary-antigravity-gemini-4-hydrogen-medium",
-      "name": "Gemini 4 Hydrogen (Medium)",
+      "id": "secondary-antigravity-gemini-4-neon",
+      "name": "Gemini 4 Neon",
       "family": "gemini",
       "preferenceGroup": "other",
       "sourceLabel": "hero.professionCopy.sources.aiProvidersAntigravityCliModel",
@@ -1292,12 +1292,12 @@
         "qoder"
       ],
       "defaultParameters": {
-        "model": "gemini-4-hydrogen-medium"
+        "model": "gemini-4-neon"
       }
     },
     {
-      "id": "secondary-antigravity-gemini-4-hydrogen-low",
-      "name": "Gemini 4 Hydrogen (Low)",
+      "id": "secondary-antigravity-gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
       "family": "gemini",
       "preferenceGroup": "other",
       "sourceLabel": "hero.professionCopy.sources.aiProvidersAntigravityCliModel",
@@ -1321,12 +1321,12 @@
         "qoder"
       ],
       "defaultParameters": {
-        "model": "gemini-4-hydrogen-low"
+        "model": "gemini-4-carbon"
       }
     },
     {
-      "id": "secondary-antigravity-gemini-3-8-flash-high",
-      "name": "Gemini 3.8 Flash (High)",
+      "id": "secondary-antigravity-gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
       "family": "gemini",
       "preferenceGroup": "other",
       "sourceLabel": "hero.professionCopy.sources.aiProvidersAntigravityCliModel",
@@ -1350,65 +1350,7 @@
         "qoder"
       ],
       "defaultParameters": {
-        "model": "gemini-3.8-flash-high"
-      }
-    },
-    {
-      "id": "secondary-antigravity-gemini-3-8-flash-medium",
-      "name": "Gemini 3.8 Flash (Medium)",
-      "family": "gemini",
-      "preferenceGroup": "other",
-      "sourceLabel": "hero.professionCopy.sources.aiProvidersAntigravityCliModel",
-      "sortOrder": 90,
-      "compatiblePrimaryFamilies": [
-        "antigravity",
-        "claude",
-        "codebuddy",
-        "codex",
-        "copilot",
-        "deepagents",
-        "dsh",
-        "gemini",
-        "hermes",
-        "junie",
-        "kimi",
-        "kiro",
-        "omp",
-        "opencode",
-        "pi",
-        "qoder"
-      ],
-      "defaultParameters": {
-        "model": "gemini-3.8-flash-medium"
-      }
-    },
-    {
-      "id": "secondary-antigravity-gemini-3-8-flash-low",
-      "name": "Gemini 3.8 Flash (Low)",
-      "family": "gemini",
-      "preferenceGroup": "other",
-      "sourceLabel": "hero.professionCopy.sources.aiProvidersAntigravityCliModel",
-      "sortOrder": 91,
-      "compatiblePrimaryFamilies": [
-        "antigravity",
-        "claude",
-        "codebuddy",
-        "codex",
-        "copilot",
-        "deepagents",
-        "dsh",
-        "gemini",
-        "hermes",
-        "junie",
-        "kimi",
-        "kiro",
-        "omp",
-        "opencode",
-        "pi",
-        "qoder"
-      ],
-      "defaultParameters": {
-        "model": "gemini-3.8-flash-low"
+        "model": "gemini-3.8-flash"
       }
     },
     {
@@ -1417,7 +1359,7 @@
       "family": "grok",
       "preferenceGroup": "other",
       "sourceLabel": "hero.professionCopy.sources.aiProvidersGrokCliModel",
-      "sortOrder": 92,
+      "sortOrder": 90,
       "compatiblePrimaryFamilies": [
         "grok"
       ],
@@ -1431,7 +1373,7 @@
       "family": "grok",
       "preferenceGroup": "other",
       "sourceLabel": "hero.professionCopy.sources.aiProvidersGrokCliModel",
-      "sortOrder": 93,
+      "sortOrder": 91,
       "compatiblePrimaryFamilies": [
         "grok"
       ],
@@ -1445,7 +1387,7 @@
       "family": "grok",
       "preferenceGroup": "other",
       "sourceLabel": "hero.professionCopy.sources.aiProvidersGrokCliModel",
-      "sortOrder": 94,
+      "sortOrder": 92,
       "compatiblePrimaryFamilies": [
         "grok"
       ],
@@ -1459,7 +1401,7 @@
       "family": "grok",
       "preferenceGroup": "other",
       "sourceLabel": "hero.professionCopy.sources.aiProvidersGrokCliModel",
-      "sortOrder": 95,
+      "sortOrder": 93,
       "compatiblePrimaryFamilies": [
         "grok"
       ],
