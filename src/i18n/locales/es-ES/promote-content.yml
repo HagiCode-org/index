@@ -19,8 +19,8 @@ promotions:
     description: "OpenSpec es una capa ligera de especificaciones para programar con IA. Describe un cambio, revisa la propuesta, las especificaciones, el diseño y las tareas que redacta tu IA, después impleméntalo y archívalo en especificaciones vivas. Sin fases rígidas, y encaja con bases de código existentes y con los asistentes de IA que ya usas."
     cta: "Descubrir OpenSpec"
     alt: "Banner de OpenSpec: acuerda la especificación y luego construye con IA"
-  subsite-omniroute:
-    title: "OmniRoute Docs: un solo endpoint para muchos proveedores de IA"
-    description: "Descubre cómo OmniRoute enruta muchos proveedores y modelos de IA a través de un único endpoint, con compatibilidad con planes gratuitos y respaldo automático para que tus herramientas de programación sigan funcionando."
-    cta: "Leer la documentación de OmniRoute"
-    alt: "Banner de OmniRoute Docs: un solo endpoint para muchos proveedores de IA"
+  magpie-official:
+    title: "Magpie: una pasarela local de IA para tus agentes de programación"
+    description: "Reúne tus suscripciones de IA y claves de API en una sola pasarela local para tus agentes de programación, con conmutación automática por error y enmascaramiento local opcional de privacidad para mantener un flujo fluido."
+    cta: "Visitar el sitio oficial de Magpie"
+    alt: "Banner de Magpie: una pasarela local de IA para tus agentes de programación"

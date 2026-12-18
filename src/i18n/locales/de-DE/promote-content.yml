@@ -19,8 +19,8 @@ promotions:
     description: "OpenSpec ist eine schlanke Spezifikationsebene für KI-Coding. Beschreibe eine Änderung, prüfe Vorschlag, Spezifikationen, Design und Aufgaben, die deine KI entwirft, setze sie dann um und archiviere sie in lebendigen Spezifikationen. Keine starren Phasen, passend für bestehende Codebasen und die KI-Assistenten, die du schon nutzt."
     cta: "OpenSpec entdecken"
     alt: "OpenSpec-Banner: erst die Spezifikation abstimmen, dann mit KI bauen"
-  subsite-omniroute:
-    title: "OmniRoute Docs: ein Endpunkt für viele KI-Anbieter"
-    description: "Erfahre, wie OmniRoute viele KI-Anbieter und Modelle über einen einzigen Endpunkt routet, mit Unterstützung für kostenlose Kontingente und automatischem Fallback, damit deine Coding-Tools weiterlaufen."
-    cta: "OmniRoute-Dokumentation lesen"
-    alt: "OmniRoute-Docs-Banner: ein Endpunkt für viele KI-Anbieter"
+  magpie-official:
+    title: "Magpie: Ein lokales KI-Gateway für deine Coding-Agenten"
+    description: "Bündele deine KI-Abonnements und API-Schlüssel in einem einzigen lokalen Gateway für deine Coding-Agenten, mit automatischem Failover und optionaler lokaler Maskierung sensibler Daten für einen reibungslosen Workflow."
+    cta: "Magpie-Website besuchen"
+    alt: "Magpie-Banner: ein lokales KI-Gateway für deine Coding-Agenten"

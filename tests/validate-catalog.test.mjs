@@ -1452,7 +1452,7 @@ test('sub-site promotions resolve between flags and content, stay open-ended, an
   const existingIds = [
     'desktop-microsoft-store-2026-06-10',
   ];
-  const subSiteIds = ['subsite-awesome', 'subsite-design', 'subsite-openspec', 'subsite-omniroute'];
+  const subSiteIds = ['subsite-awesome', 'subsite-design', 'subsite-openspec', 'magpie-official'];
 
   assert.deepEqual(promote.promotes.slice(0, existingIds.length).map((entry) => entry.id), existingIds);
   assert.deepEqual(promote.promotes.slice(existingIds.length).map((entry) => entry.id), subSiteIds);

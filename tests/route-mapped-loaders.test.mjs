@@ -15,7 +15,7 @@ const subSitePromotions = [
   ['subsite-awesome', 'https://awesome.hagicode.com/'],
   ['subsite-design', 'https://design.hagicode.com/'],
   ['subsite-openspec', 'https://openspec.hagicode.com/'],
-  ['subsite-omniroute', 'https://omniroute.hagicode.com/'],
+  ['magpie-official', 'https://usemagpie.ai/'],
 ];
 
 test('loadIndexCatalog reads source-side route-mapped catalog with stable published paths', async () => {
@@ -279,7 +279,7 @@ test('promotion route-mapped JSON publishes stable flags and localized content c
     ['subsite-awesome', ['web', 'hagicode']],
     ['subsite-design', ['web', 'hagicode']],
     ['subsite-openspec', ['web', 'hagicode']],
-    ['subsite-omniroute', ['web', 'hagicode']],
+    ['magpie-official', ['web', 'hagicode']],
   ]);
 
   assert.equal(promoteContent.version, '1.0.0');
@@ -326,7 +326,10 @@ test('sub-site promotions publish active flags and complete localized content', 
   assert.match(openspecContent.description['zh-CN'], /提案/);
   assert.doesNotMatch(openspecContent.description['en-US'], /docs|documentation/i);
   assert.doesNotMatch(openspecContent.description['zh-CN'], /文档/);
-  assert.match(promoteContent.contents.find((entry) => entry.id === 'subsite-omniroute').title['en-US'], /OmniRoute/);
+  assert.equal(promote.promotes.find((entry) => entry.id === 'subsite-omniroute'), undefined);
+  assert.equal(promoteContent.contents.find((entry) => entry.id === 'subsite-omniroute'), undefined);
+  assert.match(promoteContent.contents.find((entry) => entry.id === 'magpie-official').title['en-US'], /Magpie/);
+  assert.match(promoteContent.contents.find((entry) => entry.id === 'magpie-official').title['zh-CN'], /Magpie/);
   assert.match(promoteContent.contents.find((entry) => entry.id === 'subsite-design').description['en-US'], /DESIGN\.md/);
 });
 

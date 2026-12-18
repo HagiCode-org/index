@@ -52,6 +52,6 @@ async function createPromoteContentEntry(entry: PromoteContentMetadataEntry): Pr
 
 export const promoteContentPayload: PromoteContentPayload = {
   version: '1.0.0',
-  updatedAt: '2026-10-09T00:00:00.000Z',
+  updatedAt: '2026-12-18T00:00:00.000Z',
   contents: await Promise.all(promoteContentMetadata.map(createPromoteContentEntry)),
 };

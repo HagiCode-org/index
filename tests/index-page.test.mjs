@@ -83,7 +83,9 @@ test('promoto page renders localized review labels and stable JSON links', async
   assert.match(promotoPage, /HagiCode for Windows 已上线 Microsoft Store/);
   assert.match(promotoPage, /microsoft-store/);
   assert.match(promotoPage, /Awesome Site：社区精选开源合集/);
-  assert.match(promotoPage, /OmniRoute 文档：一个端点连接众多 AI 服务商/);
+  const promotoMain = promotoPage.split('<footer')[0];
+  assert.match(promotoMain, /Magpie：面向编码助手的统一本地 AI 网关/);
+  assert.doesNotMatch(promotoMain, /OmniRoute|subsite-omniroute/);
   assert.equal((promotoPage.match(/data-platform="website"/gu) ?? []).length, 4);
   assert.match(promotoPage, /当前语言：简体中文（zh-CN）/);
   assert.match(promotoPage, /data-selected-locale="zh-CN"/);

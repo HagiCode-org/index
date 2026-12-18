@@ -3,7 +3,7 @@ import hagicodeWindowsStoreArtwork from '@/assets/promote/generated/desktop-micr
 import subSiteAwesomeBanner from '@/assets/promote/generated/subsite-awesome.avif';
 import subSiteDesignBanner from '@/assets/promote/generated/subsite-design.avif';
 import subSiteOpenSpecBanner from '@/assets/promote/generated/subsite-openspec.avif';
-import subSiteOmniRouteBanner from '@/assets/promote/generated/subsite-omniroute.avif';
+import magpieOfficialBanner from '@/assets/promote/generated/magpie-official.avif';
 
 export interface PromoteContentMetadataEntry {
   readonly id: string;
@@ -38,9 +38,9 @@ export const promoteContentMetadata = [
     image: subSiteOpenSpecBanner,
   },
   {
-    id: 'subsite-omniroute',
-    link: 'https://omniroute.hagicode.com/',
+    id: 'magpie-official',
+    link: 'https://usemagpie.ai/',
     targetPlatform: 'website',
-    image: subSiteOmniRouteBanner,
+    image: magpieOfficialBanner,
   },
 ] as const satisfies readonly PromoteContentMetadataEntry[];

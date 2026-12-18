@@ -19,8 +19,8 @@ promotions:
     description: "OpenSpec is a lightweight spec layer for AI coding. Describe a change, review the proposal, specs, design, and tasks your AI drafts, then build it and archive it into living specs. No rigid phases, and it fits existing codebases and the AI assistants you already use."
     cta: "Explore OpenSpec"
     alt: "OpenSpec banner: agree on the spec, then build with AI"
-  subsite-omniroute:
-    title: "OmniRoute Docs: One Endpoint for Many AI Providers"
-    description: "Learn how OmniRoute routes many AI providers and models through a single endpoint, with free-tier support and automatic fallback so your coding tools keep working."
-    cta: "Read the OmniRoute Docs"
-    alt: "OmniRoute Docs banner: one endpoint for many AI providers"
+  magpie-official:
+    title: "Magpie: One Local AI Gateway for Your Coding Agents"
+    description: "Pool your AI subscriptions and API keys into a single local gateway for your coding agents, with automatic failover and optional local privacy masking so your workflow stays smooth."
+    cta: "Visit Magpie Website"
+    alt: "Magpie banner: one local AI gateway for your coding agents"
