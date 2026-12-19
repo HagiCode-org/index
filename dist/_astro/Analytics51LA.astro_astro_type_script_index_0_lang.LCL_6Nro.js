@@ -1,0 +1,1 @@
+import{t as e}from"./preload-helper.DygEbaNj.js";document.querySelector(`script[data-hagilight-analytics]`)&&e(()=>import(`./consent-gate.QZxVQbxF.js`).then(e=>e.t).then(e=>e.mountConsentGate()),[]);
