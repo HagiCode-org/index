@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.18.1",
-  "publishedAt": "2026-12-18T12:00:00.000Z",
+  "version": "2026.12.21.1",
+  "publishedAt": "2026-12-21T12:00:00.000Z",
   "title": "Secondary Profession Catalog",
   "description": "Stable default secondary profession catalog published for backend startup loading and bundled fallback sync.",
   "items": [
@@ -466,6 +466,64 @@
       ],
       "defaultParameters": {
         "model": "gpt-5-mini"
+      }
+    },
+    {
+      "id": "secondary-claude-opus-5-6",
+      "name": "Opus 5.6",
+      "family": "anthropic",
+      "preferenceGroup": "claude",
+      "sourceLabel": "hero.professionCopy.sources.aiProvidersClaudeCodeCliModel",
+      "sortOrder": 38,
+      "compatiblePrimaryFamilies": [
+        "antigravity",
+        "claude",
+        "codebuddy",
+        "codex",
+        "copilot",
+        "deepagents",
+        "dsh",
+        "gemini",
+        "hermes",
+        "junie",
+        "kimi",
+        "kiro",
+        "omp",
+        "opencode",
+        "pi",
+        "qoder"
+      ],
+      "defaultParameters": {
+        "model": "claude-opus-5-6"
+      }
+    },
+    {
+      "id": "secondary-claude-sonnet-5-6",
+      "name": "Sonnet 5.6",
+      "family": "anthropic",
+      "preferenceGroup": "claude",
+      "sourceLabel": "hero.professionCopy.sources.aiProvidersClaudeCodeCliModel",
+      "sortOrder": 39,
+      "compatiblePrimaryFamilies": [
+        "antigravity",
+        "claude",
+        "codebuddy",
+        "codex",
+        "copilot",
+        "deepagents",
+        "dsh",
+        "gemini",
+        "hermes",
+        "junie",
+        "kimi",
+        "kiro",
+        "omp",
+        "opencode",
+        "pi",
+        "qoder"
+      ],
+      "defaultParameters": {
+        "model": "claude-sonnet-5-6"
       }
     },
     {
