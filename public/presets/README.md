@@ -10,8 +10,6 @@ presets/
 └── claude-code/
     └── providers/          # Claude Code AI 提供商预设
         ├── anthropic.json
-        ├── zai.json
-        ├── aliyun.json
         └── minimax.json
 ```
 
@@ -26,7 +24,7 @@ curl https://index.hagicode.com/presets/index.json
 ### 加载特定提供商预设
 
 ```bash
-curl https://index.hagicode.com/presets/claude-code/providers/zai.json
+curl https://index.hagicode.com/presets/claude-code/providers/anthropic.json
 ```
 
 ## 预设格式
