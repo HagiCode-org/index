@@ -274,7 +274,7 @@ test('every selectable catalog entry declares a launch model and a valid prefere
       assert.deepEqual([...item.compatiblePrimaryFamilies].sort(), ALL_AGENT_CLI_FAMILIES, `${item.id} is not listed for every agent CLI family`);
     }
   }
-  assert.equal(sourceCatalog.items.filter((item) => item.id !== 'secondary-copilot-fusion' && item.family !== 'grok' && item.preferenceGroup === 'other').length, 7);
+  assert.equal(sourceCatalog.items.filter((item) => item.id !== 'secondary-copilot-fusion' && item.family !== 'grok' && item.preferenceGroup === 'other').length, 4);
 });
 
 test('published catalog and bundled fallback list the same model ids and compatible families', async () => {
@@ -317,9 +317,8 @@ test('syncSecondaryProfessions keeps GLM 5.1 aligned across the source and publi
     fieldConstraints: [],
   });
   assert.deepEqual(
-    publishedIds.slice(publishedIds.indexOf('secondary-glm-5-codebuddy'), publishedIds.indexOf('secondary-minimax-m2-7') + 1),
+    publishedIds.slice(publishedIds.indexOf('secondary-hy3-codebuddy'), publishedIds.indexOf('secondary-minimax-3') + 1),
     [
-      'secondary-glm-5-codebuddy',
       'secondary-hy3-codebuddy',
       'secondary-hy3-x-codebuddy',
       'secondary-glm-5-1',
@@ -327,7 +326,6 @@ test('syncSecondaryProfessions keeps GLM 5.1 aligned across the source and publi
       'secondary-glm-5-3',
       'secondary-glm-5-4',
       'secondary-minimax-3',
-      'secondary-minimax-m2-7',
     ],
   );
 });
@@ -446,10 +444,7 @@ test('syncSecondaryProfessions keeps MiniMax 3 aligned and ordered across the so
     icon: null,
     fieldConstraints: [],
   });
-  assert.deepEqual(
-    publishedIds.slice(publishedIds.indexOf('secondary-minimax-3'), publishedIds.indexOf('secondary-minimax-m2-5') + 1),
-    ['secondary-minimax-3', 'secondary-minimax-m2-7', 'secondary-minimax-m2-7-high-speed', 'secondary-minimax-m2-5'],
-  );
+  assert.equal(publishedIds.filter((id) => id.startsWith('secondary-minimax-')).join(','), 'secondary-minimax-3');
 });
 
 test('syncSecondaryProfessions check mode detects drift across published asset, fallback snapshot, and catalog entry', async (t) => {
