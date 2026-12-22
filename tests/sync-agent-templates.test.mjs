@@ -42,25 +42,21 @@ test('syncAgentTemplates mirrors canonical outputs and builds a root manifest', 
   const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'index-agent-templates-'));
   const destinationRoot = path.join(tempRoot, 'public', 'agent-templates');
 
-  const traitSource = await createCanonicalSource(tempRoot, 'trait', '2026-03-26T10:00:00.000Z', 'trait-one');
   const soulSource = await createCanonicalSource(tempRoot, 'soul', '2026-03-26T11:30:00.000Z', 'soul-one');
 
   const manifest = await syncAgentTemplates({
     sources: {
-      trait: traitSource,
       soul: soulSource,
     },
     destinationRoot,
   });
 
   assert.equal(manifest.generatedAt, '2026-03-26T11:30:00.000Z');
-  assert.deepEqual(manifest.types.map((entry) => entry.templateType), ['soul', 'trait']);
+  assert.deepEqual(manifest.types.map((entry) => entry.templateType), ['soul']);
 
-  const mirroredTrait = JSON.parse(await readFile(path.join(destinationRoot, 'trait', 'index.json'), 'utf8'));
   const mirroredSoulDetail = JSON.parse(await readFile(path.join(destinationRoot, 'soul', 'templates', 'soul-one.json'), 'utf8'));
   const mirroredManifest = JSON.parse(await readFile(path.join(destinationRoot, 'index.json'), 'utf8'));
 
-  assert.equal(mirroredTrait.templateType, 'trait');
   assert.equal(mirroredSoulDetail.id, 'soul-one');
   assert.equal(mirroredManifest.types[0].path, '/agent-templates/soul/index.json');
 });

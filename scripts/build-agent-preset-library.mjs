@@ -91,7 +91,7 @@ function buildApplyScope(templateMode, templateId) {
     supportedTemplateModes.includes(templateMode),
     `Character template ${templateId} templateMode ${templateMode} is not supported.`,
   );
-  return templateMode === 'curated' ? ['soul', 'trait'] : ['soul'];
+  return ['soul'];
 }
 
 function buildTemplateTags(templateDefinition, tagGroups, templateMode) {
@@ -277,32 +277,24 @@ export async function loadAgentPresetLibrary(projectRoot = defaultProjectRoot) {
 export async function loadPublishedTemplateIndexes(projectRoot = defaultProjectRoot) {
   const publicRoot = resolveProjectPath(projectRoot, 'public');
   const soulIndex = await loadJson(path.join(publicRoot, 'agent-templates', 'soul', 'index.json'));
-  const traitIndex = await loadJson(path.join(publicRoot, 'agent-templates', 'trait', 'index.json'));
   const characterIndex = await loadJson(path.join(publicRoot, 'character-templates', 'index.json'));
 
   return {
     soulIndex,
-    traitIndex,
     characterIndex,
   };
 }
 
-export function buildPublishedTemplateStats({ soulIndex, traitIndex, characterIndex }) {
+export function buildPublishedTemplateStats({ soulIndex, characterIndex }) {
   return {
     counts: {
       soulTemplates: soulIndex.templates.length,
-      traitTemplates: traitIndex.templates.length,
       characterTemplates: characterIndex.templates.length,
     },
     soulCoverage: {
       domains: countByTag(soulIndex.templates, (template) => template.tagGroups?.domains ?? []),
       languages: countByTag(soulIndex.templates, (template) => template.tagGroups?.languages ?? []),
       roles: countByTag(soulIndex.templates, (template) => template.tagGroups?.roles ?? []),
-    },
-    traitCoverage: {
-      domains: countByTag(traitIndex.templates, (template) => template.tagGroups?.domains ?? []),
-      languages: countByTag(traitIndex.templates, (template) => template.tagGroups?.languages ?? []),
-      roles: countByTag(traitIndex.templates, (template) => template.tagGroups?.roles ?? []),
     },
     characterCoverage: {
       domains: countByTag(characterIndex.templates, (template) => template.tagGroups?.domains ?? []),
@@ -312,9 +304,8 @@ export function buildPublishedTemplateStats({ soulIndex, traitIndex, characterIn
   };
 }
 
-export function buildCharacterTemplateLibrary({ libraryData, soulIndex, traitIndex }) {
+export function buildCharacterTemplateLibrary({ libraryData, soulIndex }) {
   const soulTemplates = buildTemplateIndex(soulIndex.templates);
-  const traitTemplates = buildTemplateIndex(traitIndex.templates);
   const knownTagGroups = buildKnownTemplateTagGroups(libraryData.templateMatrix);
   const dungeonBindingPresetSources = normalizeDungeonBindingPresetSources(
     libraryData.dungeonBindingPresetSources ?? [],
@@ -324,7 +315,6 @@ export function buildCharacterTemplateLibrary({ libraryData, soulIndex, traitInd
   const details = [];
   const seenIds = new Set();
   const seenNames = new Set();
-  const seenCombos = new Set();
 
   assert(Array.isArray(libraryData.templateMatrix), 'templateMatrix must be an array.');
   assert(
@@ -348,18 +338,6 @@ export function buildCharacterTemplateLibrary({ libraryData, soulIndex, traitInd
 
     ensureArray(templateDefinition.styleTags, `Character template ${templateDefinition.id} styleTags`, { minLength: 1 });
     ensureArray(templateDefinition.scenes, `Character template ${templateDefinition.id} scenes`, { minLength: 1 });
-    const traitTemplateIds = templateDefinition.traitTemplateIds ?? [];
-    ensureArray(
-      traitTemplateIds,
-      `Character template ${templateDefinition.id} traitTemplateIds`,
-      { minLength: templateMode === 'curated' ? 1 : 0 },
-    );
-    if (templateMode === 'universal') {
-      assert(
-        traitTemplateIds.length === 0,
-        `Character template ${templateDefinition.id} templateMode universal must not declare traitTemplateIds.`,
-      );
-    }
 
     const personalityId = templateDefinition.soulSelection?.personalityId;
     const languageStyleId = templateDefinition.soulSelection?.languageStyleId;
@@ -370,23 +348,6 @@ export function buildCharacterTemplateLibrary({ libraryData, soulIndex, traitInd
     const languageStyleSoul = soulTemplates.get(languageStyleId);
     validatePersonalitySoul(personalitySoul, templateDefinition.id, libraryData.soulFilters.personality);
     validateLanguageStyleSoul(languageStyleSoul, templateDefinition.id, libraryData.soulFilters.languageStyle);
-
-    const uniqueTraitIds = sortUniqueStrings(traitTemplateIds);
-    assert(
-      uniqueTraitIds.length === traitTemplateIds.length,
-      `Character template ${templateDefinition.id} traitTemplateIds must be unique.`,
-    );
-
-    for (const traitTemplateId of uniqueTraitIds) {
-      assert(
-        traitTemplates.has(traitTemplateId),
-        `Character template ${templateDefinition.id} references unknown trait template ${traitTemplateId}.`,
-      );
-    }
-
-    const comboKey = `${templateMode}__${personalityId}__${languageStyleId}__${uniqueTraitIds.join('__')}`;
-    assert(!seenCombos.has(comboKey), `Duplicate character template combination ${templateDefinition.id}.`);
-    seenCombos.add(comboKey);
 
     const tagGroups = {
       languages: sortUniqueStrings(templateDefinition.tagGroups.languages),
@@ -420,7 +381,6 @@ export function buildCharacterTemplateLibrary({ libraryData, soulIndex, traitInd
         languageStyleId,
       },
       soulTemplateIds: [personalityId, languageStyleId],
-      traitTemplateIds: uniqueTraitIds,
       dungeonBindings,
     };
 
@@ -473,7 +433,7 @@ export function buildCharacterTemplateLibrary({ libraryData, soulIndex, traitInd
       version: libraryData.version,
       generatedAt: libraryData.generatedAt,
       title: 'Character Templates',
-      description: 'Count-driven character templates that publish curated SOUL-plus-Trait bundles and universal SOUL-only starting points for one-click Hero draft initialization.',
+      description: 'Count-driven character templates that publish curated and universal SOUL-based starting points for one-click Hero draft initialization.',
       availableTagGroups,
       templates: summaries,
     },
@@ -496,11 +456,10 @@ export async function writeCharacterTemplateLibrary(library, projectRoot = defau
 
 async function run() {
   const libraryData = await loadAgentPresetLibrary();
-  const { soulIndex, traitIndex } = await loadPublishedTemplateIndexes();
+  const { soulIndex } = await loadPublishedTemplateIndexes();
   const library = buildCharacterTemplateLibrary({
     libraryData,
     soulIndex,
-    traitIndex,
   });
 
   await writeCharacterTemplateLibrary(library);

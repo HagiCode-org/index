@@ -101,7 +101,6 @@ const requiredPortalSites = new Map([
   ['status-page', 'https://status.hagicode.com/'],
   ['awesome-design-gallery', 'https://design.hagicode.com/'],
   ['soul-builder', 'https://soul.hagicode.com/'],
-  ['trait-builder', 'https://trait.hagicode.com/'],
 ]);
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -950,21 +949,8 @@ function validateCharacterTemplateModeAndScope(templateMode, applyScope, fieldNa
   );
   validateStringArray(applyScope, `${fieldName}.applyScope`, { minLength: 1 });
   assert(
-    applyScope.every((entry) => ['soul', 'trait'].includes(entry)),
-    `${fieldName}.applyScope entries must be soul or trait.`,
-  );
-
-  if (templateMode === 'curated') {
-    assert(
-      isDeepStrictEqual(applyScope, ['soul', 'trait']),
-      `${fieldName}.applyScope must be ["soul", "trait"] for curated templates.`,
-    );
-    return;
-  }
-
-  assert(
     isDeepStrictEqual(applyScope, ['soul']),
-    `${fieldName}.applyScope must be ["soul"] for universal templates.`,
+    `${fieldName}.applyScope must be ["soul"].`,
   );
 }
 
@@ -1004,14 +990,11 @@ async function validateCharacterTemplateManifest(entry, publishedRoot) {
   validateTemplateTagGroups(manifest.availableTagGroups, 'Character templates availableTagGroups');
 
   const soulIndex = JSON.parse(await readFile(resolvePublishedPath('/agent-templates/soul/index.json', publishedRoot), 'utf8'));
-  const traitIndex = JSON.parse(await readFile(resolvePublishedPath('/agent-templates/trait/index.json', publishedRoot), 'utf8'));
   const publishedSoulIds = new Set((soulIndex.templates ?? []).map((template) => template.id));
-  const publishedTraitIds = new Set((traitIndex.templates ?? []).map((template) => template.id));
   const libraryData = await loadAgentPresetLibrary(projectRoot);
   const expectedLibrary = buildCharacterTemplateLibrary({
     libraryData,
     soulIndex,
-    traitIndex,
   });
   const expectedSummaries = new Map(expectedLibrary.manifest.templates.map((template) => [template.id, template]));
   const expectedDetails = new Map(expectedLibrary.details.map((detail) => [detail.id, detail]));
@@ -1054,9 +1037,6 @@ async function validateCharacterTemplateManifest(entry, publishedRoot) {
       `Character template ${summary.id} detail applyScope must match its summary.`,
     );
     validateStringArray(detail.soulTemplateIds, `Character template ${summary.id} soulTemplateIds`, { minLength: 1 });
-    validateStringArray(detail.traitTemplateIds, `Character template ${summary.id} traitTemplateIds`, {
-      minLength: detail.templateMode === 'curated' ? 1 : 0,
-    });
     validateDungeonBindings(detail.dungeonBindings ?? [], `Character template ${summary.id} detail dungeonBindings`);
     validateCharacterTemplateModeAndScope(detail.templateMode, detail.applyScope, `Character template ${summary.id} detail`);
     assert(detail.soulSelection && typeof detail.soulSelection === 'object', `Character template ${summary.id} detail soulSelection is required.`);
@@ -1073,20 +1053,6 @@ async function validateCharacterTemplateManifest(entry, publishedRoot) {
       assert(
         publishedSoulIds.has(soulTemplateId),
         `Character template ${summary.id} references unknown soul template ${soulTemplateId}.`,
-      );
-    }
-
-    for (const traitTemplateId of detail.traitTemplateIds) {
-      assert(
-        publishedTraitIds.has(traitTemplateId),
-        `Character template ${summary.id} references unknown trait template ${traitTemplateId}.`,
-      );
-    }
-
-    if (detail.templateMode === 'universal') {
-      assert(
-        detail.traitTemplateIds.length === 0,
-        `Character template ${summary.id} templateMode universal must not control Trait templates.`,
       );
     }
 

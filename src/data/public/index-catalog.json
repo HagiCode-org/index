@@ -41,7 +41,7 @@
     {
       "id": "agent-templates",
       "title": "Agent Templates",
-      "description": "镜像发布 SOUL 与 Trait 模板目录的稳定 JSON 入口。",
+      "description": "镜像发布 SOUL 模板目录的稳定 JSON 入口。",
       "path": "/agent-templates/index.json",
       "category": "templates",
       "sourceRepo": "repos/index",

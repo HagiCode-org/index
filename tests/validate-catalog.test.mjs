@@ -600,7 +600,7 @@ function buildCatalogFixture({
       {
         id: 'agent-templates',
         title: 'Agent Templates',
-        description: '镜像发布 SOUL 与 Trait 模板目录。',
+        description: '镜像发布 SOUL 模板目录。',
         path: '/agent-templates/index.json',
         category: 'templates',
         sourceRepo: 'repos/index',
@@ -775,15 +775,6 @@ function buildSitesCatalogFixture() {
         url: 'https://soul.hagicode.com/',
         actionLabel: loc('打开 Soul'),
       },
-      {
-        id: 'trait-builder',
-        title: loc('Trait Builder'),
-        label: loc('Trait'),
-        description: loc('面向特质搜索与组合的独立站点'),
-        groupId: 'creator-studios',
-        url: 'https://trait.hagicode.com/',
-        actionLabel: loc('打开 Trait'),
-      },
     ],
   };
 }
@@ -792,7 +783,6 @@ function buildCharacterTemplateManifestFixture() {
   const { manifest } = buildCharacterTemplateLibrary({
     libraryData: buildCharacterTemplateLibraryFixtureData(),
     soulIndex: buildSoulIndexFixture(),
-    traitIndex: buildTraitIndexFixture(),
   });
 
   return manifest;
@@ -801,24 +791,20 @@ function buildCharacterTemplateManifestFixture() {
 function buildCharacterTemplateDetailFixture({
   templateMode = 'curated',
   soulTemplateIds = ['soul-one', 'soul-two'],
-  traitTemplateIds = templateMode === 'curated' ? ['trait-one'] : [],
 } = {}) {
   const { details } = buildCharacterTemplateLibrary({
     libraryData: buildCharacterTemplateLibraryFixtureData({
       templateMode,
-      traitTemplateIds,
       languageStyleId: soulTemplateIds[1] ?? 'soul-two',
     }),
     soulIndex: buildSoulIndexFixture({ includeExtraSoul: soulTemplateIds[1] && soulTemplateIds[1] !== 'soul-two' }),
-    traitIndex: buildTraitIndexFixture(),
   });
 
   return {
     ...details[0],
     templateMode,
-    applyScope: templateMode === 'curated' ? ['soul', 'trait'] : ['soul'],
+    applyScope: ['soul'],
     soulTemplateIds,
-    traitTemplateIds,
     soulSelection: {
       personalityId: soulTemplateIds[0] ?? 'soul-one',
       languageStyleId: soulTemplateIds[1] ?? 'soul-two',
@@ -828,7 +814,6 @@ function buildCharacterTemplateDetailFixture({
 
 function buildCharacterTemplateLibraryFixtureData({
   templateMode = 'curated',
-  traitTemplateIds = templateMode === 'curated' ? ['trait-one'] : [],
   languageStyleId = 'soul-two',
 } = {}) {
   return {
@@ -838,7 +823,6 @@ function buildCharacterTemplateLibraryFixtureData({
     baseline: {
       publishedCounts: {
         soulTemplates: 2,
-        traitTemplates: 1,
         characterTemplatesBeforeExpansion: 0,
       },
       characterCoverageBeforeExpansion: {
@@ -919,7 +903,6 @@ function buildCharacterTemplateLibraryFixtureData({
           personalityId: 'soul-one',
           languageStyleId,
         },
-        traitTemplateIds,
       },
     ],
   };
@@ -988,29 +971,6 @@ function buildSoulIndexFixture({ includeExtraSoul = false } = {}) {
   };
 }
 
-function buildTraitIndexFixture() {
-  return {
-    version: '1.0.0',
-    generatedAt: '2026-03-24T10:00:00.000Z',
-    templateType: 'trait',
-    title: 'Trait Templates',
-    description: 'trait description',
-    availableTagGroups: { languages: ['react'], domains: ['frontend'], roles: ['engineer'] },
-    templates: [
-      {
-        id: 'trait-one',
-        templateType: 'trait',
-        name: 'Trait One',
-        summary: 'Trait summary',
-        path: '/agent-templates/trait/templates/trait-one.json',
-        tags: ['engineer', 'frontend', 'react', 'trait'],
-        tagGroups: { languages: ['react'], domains: ['frontend'], roles: ['engineer'] },
-        previewText: 'Trait preview',
-      },
-    ],
-  };
-}
-
 async function createValidationFixture({
   catalog,
   sitesCatalog = buildSitesCatalogFixture(),
@@ -1041,11 +1001,9 @@ async function createValidationFixture({
   const desktopLanguageContractPath = path.join(projectRoot, 'src', 'lib', 'desktop-language-contract.ts');
   const localeMetadataPath = path.join(projectRoot, 'src', 'i18n', 'locale-metadata.ts');
   const soulIndexFixture = buildSoulIndexFixture();
-  const traitIndexFixture = buildTraitIndexFixture();
   const characterLibraryFixture = buildCharacterTemplateLibrary({
     libraryData,
     soulIndex: soulIndexFixture,
-    traitIndex: traitIndexFixture,
   });
 
   await mkdir(scriptsDir, { recursive: true });
@@ -1056,7 +1014,6 @@ async function createValidationFixture({
   await mkdir(srcI18nDir, { recursive: true });
   await mkdir(srcLibDir, { recursive: true });
   await mkdir(designVendorDir, { recursive: true });
-  await mkdir(path.join(distDir, 'agent-templates', 'trait', 'templates'), { recursive: true });
   await mkdir(path.join(distDir, 'agent-templates', 'soul', 'templates'), { recursive: true });
   await mkdir(path.join(distDir, 'character-templates', 'templates'), { recursive: true });
   await mkdir(path.join(distDir, 'secondary-professions'), { recursive: true });
@@ -1159,13 +1116,6 @@ async function createValidationFixture({
     generatedAt: catalog.generatedAt,
     types: [
       {
-        templateType: 'trait',
-        title: 'Trait Templates',
-        description: 'trait description',
-        path: '/agent-templates/trait/index.json',
-        count: 1,
-      },
-      {
         templateType: 'soul',
         title: 'SOUL Templates',
         description: 'soul description',
@@ -1174,14 +1124,7 @@ async function createValidationFixture({
       },
     ],
   }), 'utf8');
-  await writeFile(path.join(distDir, 'agent-templates', 'trait', 'index.json'), JSON.stringify(traitIndexFixture), 'utf8');
   await writeFile(path.join(distDir, 'agent-templates', 'soul', 'index.json'), JSON.stringify(soulIndexFixture), 'utf8');
-  await writeFile(path.join(distDir, 'agent-templates', 'trait', 'templates', 'trait-one.json'), JSON.stringify({
-    id: 'trait-one',
-    templateType: 'trait',
-    name: 'Trait One',
-    summary: 'Trait summary',
-  }), 'utf8');
   await writeFile(path.join(distDir, 'agent-templates', 'soul', 'templates', 'soul-one.json'), JSON.stringify({
     id: 'soul-one',
     templateType: 'soul',
@@ -1245,7 +1188,6 @@ test('character template library materializes stable dungeon bindings for summar
   const library = buildCharacterTemplateLibrary({
     libraryData: buildCharacterTemplateLibraryFixtureData(),
     soulIndex: buildSoulIndexFixture(),
-    traitIndex: buildTraitIndexFixture(),
   });
 
   assert.deepEqual(library.manifest.templates[0].dungeonBindings, [
@@ -1270,25 +1212,22 @@ test('character template library materializes stable dungeon bindings for summar
   ]);
   assert.deepEqual(library.details[0].dungeonBindings, library.manifest.templates[0].dungeonBindings);
   assert.equal(library.manifest.templates[0].templateMode, 'curated');
-  assert.deepEqual(library.manifest.templates[0].applyScope, ['soul', 'trait']);
-  assert.deepEqual(library.details[0].applyScope, ['soul', 'trait']);
+  assert.deepEqual(library.manifest.templates[0].applyScope, ['soul']);
+  assert.deepEqual(library.details[0].applyScope, ['soul']);
 });
 
 test('character template library materializes universal summaries and details with soul-only apply scope', () => {
   const library = buildCharacterTemplateLibrary({
     libraryData: buildCharacterTemplateLibraryFixtureData({
       templateMode: 'universal',
-      traitTemplateIds: [],
     }),
     soulIndex: buildSoulIndexFixture(),
-    traitIndex: buildTraitIndexFixture(),
   });
 
   assert.equal(library.manifest.templates[0].templateMode, 'universal');
   assert.deepEqual(library.manifest.templates[0].applyScope, ['soul']);
   assert.equal(library.details[0].templateMode, 'universal');
   assert.deepEqual(library.details[0].applyScope, ['soul']);
-  assert.deepEqual(library.details[0].traitTemplateIds, []);
 });
 
 test('character template library rejects unknown dungeon binding tags', () => {
@@ -1299,7 +1238,6 @@ test('character template library rejects unknown dungeon binding tags', () => {
     () => buildCharacterTemplateLibrary({
       libraryData: fixture,
       soulIndex: buildSoulIndexFixture(),
-      traitIndex: buildTraitIndexFixture(),
     }),
     /references unknown languages tag missing-tag\./,
   );
@@ -1320,7 +1258,6 @@ test('character template library rejects duplicate dungeon binding script keys',
     () => buildCharacterTemplateLibrary({
       libraryData: fixture,
       soulIndex: buildSoulIndexFixture(),
-      traitIndex: buildTraitIndexFixture(),
     }),
     /contains duplicate scriptKey proposal\.generate\./,
   );
@@ -1396,7 +1333,6 @@ test('portal sites catalog exposes the approved production destinations', async 
   assert.equal(urlById.get('status-page'), 'https://status.hagicode.com/');
   assert.equal(urlById.get('awesome-design-gallery'), 'https://design.hagicode.com/');
   assert.equal(urlById.get('soul-builder'), 'https://soul.hagicode.com/');
-  assert.equal(urlById.get('trait-builder'), 'https://trait.hagicode.com/');
 });
 
 test('managed package entries expose stable history page paths', async () => {
@@ -2055,7 +1991,7 @@ test('catalog exposes agent template discovery entry with the public manifest pa
 
   assert.equal(entry.path, '/agent-templates/index.json');
   assert.equal(entry.category, 'templates');
-  assert.deepEqual(manifest.types.map((item) => item.templateType), ['soul', 'trait']);
+  assert.deepEqual(manifest.types.map((item) => item.templateType), ['soul']);
 });
 
 test('catalog exposes presets discovery entry with the canonical index mirror path', async () => {
@@ -2099,7 +2035,7 @@ test('character template detail preserves ordered multi-soul references', async 
     'soul-orth-11-classical-chinese-ultra-minimal-mode',
   ]);
   assert.equal(detail.templateMode, 'curated');
-  assert.deepEqual(detail.applyScope, ['soul', 'trait']);
+  assert.deepEqual(detail.applyScope, ['soul']);
 });
 
 test('published universal character template only exposes soul bindings', async () => {
@@ -2108,7 +2044,6 @@ test('published universal character template only exposes soul bindings', async 
 
   assert.equal(detail.templateMode, 'universal');
   assert.deepEqual(detail.applyScope, ['soul']);
-  assert.deepEqual(detail.traitTemplateIds, []);
 });
 
 test('catalog validation fails with a clear message when the design vendor submodule is missing', async () => {
@@ -2456,7 +2391,6 @@ test('catalog validation fails when a character template references an unknown s
     detailPath,
     JSON.stringify(buildCharacterTemplateDetailFixture({
       soulTemplateIds: ['soul-one', 'missing-soul'],
-      traitTemplateIds: ['trait-one'],
     })),
     'utf8',
   );
@@ -2476,12 +2410,11 @@ test('catalog validation fails when a character template references an unknown s
   );
 });
 
-test('catalog validation fails when a universal character template still controls traits', async () => {
+test('catalog validation fails when a published character template widens applyScope beyond soul', async () => {
   const tempDir = await createValidationFixture({
     catalog: buildCatalogFixture(),
     libraryData: buildCharacterTemplateLibraryFixtureData({
       templateMode: 'universal',
-      traitTemplateIds: [],
     }),
   });
 
@@ -2491,10 +2424,8 @@ test('catalog validation fails when a universal character template still control
     JSON.stringify({
       ...buildCharacterTemplateDetailFixture({
         templateMode: 'universal',
-        traitTemplateIds: [],
       }),
-      applyScope: ['soul', 'trait'],
-      traitTemplateIds: ['trait-one'],
+      applyScope: ['soul', 'extra'],
     }),
     'utf8',
   );
@@ -2507,7 +2438,7 @@ test('catalog validation fails when a universal character template still control
     (error) => {
       assert.match(
         error.stderr,
-        /detail applyScope must match its summary|applyScope must be \["soul"\] for universal templates|templateMode universal must not control Trait templates\./,
+        /detail applyScope must match its summary|applyScope must be \["soul"\]\./,
       );
       return true;
     },

@@ -18,7 +18,6 @@ async function loadCurrentLibrary() {
   const library = buildCharacterTemplateLibrary({
     libraryData,
     soulIndex: indexes.soulIndex,
-    traitIndex: indexes.traitIndex,
   });
 
   return {
@@ -34,7 +33,6 @@ test('published template stats reflect the expanded current counts', async () =>
 
   assert.deepEqual(stats.counts, {
     soulTemplates: 61,
-    traitTemplates: 307,
     characterTemplates: 11,
   });
   assert.equal(stats.characterCoverage.domains.backend, 5);
@@ -103,7 +101,6 @@ test('universal character templates publish soul-only apply scope in manifest an
   assert.equal(detail?.templateMode, 'universal');
   assert.deepEqual(detail?.applyScope, ['soul']);
   assert(detail?.tags.includes('universal'));
-  assert.deepEqual(detail?.traitTemplateIds, []);
   assert.deepEqual(detail?.soulTemplateIds, [
     'soul-main-12-aloof-ace-scholar',
     'soul-orth-11-classical-chinese-ultra-minimal-mode',
@@ -120,7 +117,6 @@ test('universal character templates keep the universal tag in published output e
   const library = buildCharacterTemplateLibrary({
     libraryData: fixture,
     soulIndex: indexes.soulIndex,
-    traitIndex: indexes.traitIndex,
   });
   const summary = library.manifest.templates.find((template) => template.id === 'character-cold-scholar-universal-template');
   const detail = library.details.find((template) => template.id === 'character-cold-scholar-universal-template');
@@ -145,13 +141,12 @@ test('published character templates expose stable core-flow bindings in summarie
   );
 });
 
-test('duplicate character combinations are rejected', async () => {
+test('duplicate character template ids are rejected', async () => {
   const { libraryData, indexes } = await loadCurrentLibrary();
   const duplicated = structuredClone(libraryData);
 
   duplicated.templateMatrix.push({
     ...duplicated.templateMatrix[0],
-    id: 'character-duplicate-react-engineer',
     name: 'Duplicate React Engineer',
     summary: 'Duplicate summary',
   });
@@ -160,25 +155,7 @@ test('duplicate character combinations are rejected', async () => {
     () => buildCharacterTemplateLibrary({
       libraryData: duplicated,
       soulIndex: indexes.soulIndex,
-      traitIndex: indexes.traitIndex,
     }),
-    /Duplicate character template combination character-duplicate-react-engineer\./,
-  );
-});
-
-test('universal character templates reject non-empty trait bindings', async () => {
-  const { libraryData, indexes } = await loadCurrentLibrary();
-  const invalid = structuredClone(libraryData);
-  const universalTemplate = invalid.templateMatrix.find((template) => template.id === 'character-cold-scholar-universal-template');
-
-  universalTemplate.traitTemplateIds = ['01-core-development-frontend-developer'];
-
-  assert.throws(
-    () => buildCharacterTemplateLibrary({
-      libraryData: invalid,
-      soulIndex: indexes.soulIndex,
-      traitIndex: indexes.traitIndex,
-    }),
-    /templateMode universal must not declare traitTemplateIds\./,
+    /Duplicate character template id character-cold-scholar-react-engineer\./,
   );
 });

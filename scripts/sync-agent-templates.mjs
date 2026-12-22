@@ -8,7 +8,6 @@ const repoRoot = path.resolve(__dirname, '..');
 const monoRoot = path.resolve(repoRoot, '..', '..');
 
 const sourceDirectories = {
-  trait: path.join(monoRoot, 'repos', 'trait', 'src', 'data', 'generated', 'agent-templates'),
   soul: path.join(monoRoot, 'repos', 'soul', 'src', 'data', 'generated', 'agent-templates'),
 };
 

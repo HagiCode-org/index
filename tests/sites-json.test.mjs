@@ -35,7 +35,6 @@ test('internal sites catalog stays aligned with the source loader and canonical 
     ['status-page', 'https://status.hagicode.com/'],
     ['awesome-design-gallery', 'https://design.hagicode.com/'],
     ['soul-builder', 'https://soul.hagicode.com/'],
-    ['trait-builder', 'https://trait.hagicode.com/'],
   ]);
 
   for (const entry of sourceCatalog.entries) {
