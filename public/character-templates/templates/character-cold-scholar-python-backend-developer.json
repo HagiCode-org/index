@@ -6,8 +6,7 @@
   "templateVersion": "1.0.0",
   "templateMode": "curated",
   "applyScope": [
-    "soul",
-    "trait"
+    "soul"
   ],
   "tags": [
     "backend",
@@ -47,10 +46,6 @@
   "soulTemplateIds": [
     "soul-main-12-aloof-ace-scholar",
     "soul-orth-11-classical-chinese-ultra-minimal-mode"
-  ],
-  "traitTemplateIds": [
-    "01-core-development-backend-developer",
-    "02-language-specialists-python-pro"
   ],
   "dungeonBindings": [
     {

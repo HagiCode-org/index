@@ -6,8 +6,7 @@
   "templateVersion": "1.0.0",
   "templateMode": "curated",
   "applyScope": [
-    "soul",
-    "trait"
+    "soul"
   ],
   "tags": [
     "classical-chinese",
@@ -51,10 +50,6 @@
   "soulTemplateIds": [
     "soul-main-12-aloof-ace-scholar",
     "soul-orth-11-classical-chinese-ultra-minimal-mode"
-  ],
-  "traitTemplateIds": [
-    "01-core-development-mobile-developer",
-    "07-specialized-domains-mobile-app-developer"
   ],
   "dungeonBindings": [
     {

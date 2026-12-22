@@ -8,13 +8,6 @@
       "description": "SOUL templates generated from the canonical soul reference materials and ready for Hero draft initialization.",
       "path": "/agent-templates/soul/index.json",
       "count": 61
-    },
-    {
-      "templateType": "trait",
-      "title": "Trait Templates",
-      "description": "Trait templates generated from the canonical trait catalog and ready for Hero draft initialization.",
-      "path": "/agent-templates/trait/index.json",
-      "count": 307
     }
   ]
 }

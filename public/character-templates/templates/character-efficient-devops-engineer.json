@@ -6,8 +6,7 @@
   "templateVersion": "1.0.0",
   "templateMode": "curated",
   "applyScope": [
-    "soul",
-    "trait"
+    "soul"
   ],
   "tags": [
     "backend",
@@ -51,11 +50,6 @@
   "soulTemplateIds": [
     "soul-main-12-aloof-ace-scholar",
     "soul-orth-11-classical-chinese-ultra-minimal-mode"
-  ],
-  "traitTemplateIds": [
-    "03-infrastructure-devops-engineer",
-    "03-infrastructure-docker-expert",
-    "03-infrastructure-sre-engineer"
   ],
   "dungeonBindings": [
     {

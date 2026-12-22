@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "generatedAt": "2026-03-27T00:00:00.000Z",
   "title": "Character Templates",
-  "description": "Count-driven character templates that publish curated SOUL-plus-Trait bundles and universal SOUL-only starting points for one-click Hero draft initialization.",
+  "description": "Count-driven character templates that publish curated and universal SOUL-based starting points for one-click Hero draft initialization.",
   "availableTagGroups": {
     "languages": [
       "bash",
@@ -45,8 +45,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "classical-chinese",
@@ -133,8 +132,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "architect",
@@ -223,8 +221,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "classical-chinese",
@@ -306,8 +303,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "architect",
@@ -396,8 +392,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "backend",
@@ -482,8 +477,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "architect",
@@ -570,8 +564,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "classical-chinese",
@@ -663,8 +656,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "backend",
@@ -755,8 +747,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "classical-chinese",
@@ -843,8 +834,7 @@
       "templateVersion": "1.0.0",
       "templateMode": "curated",
       "applyScope": [
-        "soul",
-        "trait"
+        "soul"
       ],
       "tags": [
         "backend",
@@ -922,7 +912,7 @@
     {
       "id": "character-cold-scholar-universal-template",
       "name": "文言极简高冷学霸通用模板",
-      "summary": "只锁定高冷学霸主气质与文言极简表达，Trait 保持开放，宜作通用起手模板。",
+      "summary": "只锁定高冷学霸主气质与文言极简表达，宜作通用起手模板。",
       "path": "/character-templates/templates/character-cold-scholar-universal-template.json",
       "templateVersion": "1.0.0",
       "templateMode": "universal",
@@ -952,7 +942,7 @@
       },
       "scenes": [
         "hero-bootstrap",
-        "custom-trait-composition",
+        "custom-composition",
         "soul-only-start"
       ],
       "dungeonBindings": [

@@ -1,7 +1,7 @@
 {
   "id": "character-cold-scholar-universal-template",
   "name": "文言极简高冷学霸通用模板",
-  "summary": "只锁定高冷学霸主气质与文言极简表达，Trait 保持开放，宜作通用起手模板。",
+  "summary": "只锁定高冷学霸主气质与文言极简表达，宜作通用起手模板。",
   "path": "/character-templates/templates/character-cold-scholar-universal-template.json",
   "templateVersion": "1.0.0",
   "templateMode": "universal",
@@ -31,7 +31,7 @@
   },
   "scenes": [
     "hero-bootstrap",
-    "custom-trait-composition",
+    "custom-composition",
     "soul-only-start"
   ],
   "sourceRepo": "repos/index",
@@ -44,7 +44,6 @@
     "soul-main-12-aloof-ace-scholar",
     "soul-orth-11-classical-chinese-ultra-minimal-mode"
   ],
-  "traitTemplateIds": [],
   "dungeonBindings": [
     {
       "scriptKey": "proposal.generate",
