@@ -7,7 +7,7 @@
 
 ## 站点能力
 
-- 根路由 `/` 是 HagiCode 站点导航门户，集中展示主站、文档、Builder、Soul、Trait 与数据镜像入口。
+- 根路由 `/` 是 HagiCode 站点导航门户，集中展示主站、文档、Builder、Soul 与数据镜像入口。
 - `/data/` 是人类可读的数据页，展示 catalog 卡片、about 镜像与原始 JSON 动作。
 - `/server/history/` 与 `/desktop/history/` 分别是 `HagiCode Server` 与 `HagiCode Desktop` 的版本历史页。
 - 托管公开 JSON 索引与静态资源，路由保持稳定。不提供服务端 API。
@@ -23,7 +23,7 @@
 | `/server/index.json` | HagiCode Server 包索引 |
 | `/desktop/index.json` | HagiCode Desktop 包索引 |
 | `/presets/index.json` | Claude Code 提供商预设与入口索引 |
-| `/agent-templates/index.json` | SOUL 与 Trait 模板目录 |
+| `/agent-templates/index.json` | SOUL 模板目录 |
 | `/character-templates/index.json` | 角色模板目录，兼容 curated 与 universal 两种应用模式 |
 | `/secondary-professions/index.json` | 系统默认副职业目录 |
 | `/about.json` | HagiCode 对外联系渠道、社区入口与二维码资源 |

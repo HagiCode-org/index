@@ -8,7 +8,7 @@ style: product
 
 ## Product focus
 
-- Introduce HagiCode Index (`index.hagicode.com`) as the static site that gives people one portal to the HagiCode sites (main site, docs, Builder, Soul, Trait and the data mirror), a human-readable data page, and version history pages for HagiCode Server and HagiCode Desktop, while also publishing the public JSON assets that HagiCode clients and external programs read.
+- Introduce HagiCode Index (`index.hagicode.com`) as the static site that gives people one portal to the HagiCode sites (main site, docs, Builder, Soul and the data mirror), a human-readable data page, and version history pages for HagiCode Server and HagiCode Desktop, while also publishing the public JSON assets that HagiCode clients and external programs read.
 - Address visitors who want to find HagiCode sites and release history first, and developers who consume the published JSON (for example `/index-catalog.json`, `/activity-metrics.json`, `/server/index.json`, `/desktop/index.json`, `/presets/index.json`). The README is written in Chinese; keep it in Chinese.
 - Lead with what the site offers visitors and consumers; keep how the data is built and synced out of the main description.
 
