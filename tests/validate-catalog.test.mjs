@@ -1349,7 +1349,7 @@ test('catalog exposes promotion discovery entries at canonical JSON routes', asy
   const catalogPath = path.join(projectRoot, 'src', 'data', 'public', 'index-catalog.json');
   const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
   const promotePath = path.join(projectRoot, 'src', 'data', 'public', 'promote.json');
-  const promoteContentPath = path.join(projectRoot, process.env.INDEX_BUILD_ROOT ?? 'dist', 'promote_content.json');
+  const promoteContentPath = path.resolve(projectRoot, process.env.INDEX_BUILD_ROOT ?? 'dist', 'promote_content.json');
   const promote = JSON.parse(await readFile(promotePath, 'utf8'));
   const promoteContent = JSON.parse(await readFile(promoteContentPath, 'utf8'));
   const promotionFlagsEntry = catalog.entries.find((entry) => entry.id === 'promotion-flags');
@@ -1382,7 +1382,7 @@ test('catalog exposes promotion discovery entries at canonical JSON routes', asy
 
 test('sub-site promotions resolve between flags and content, stay open-ended, and avoid volatile counts', async () => {
   const promotePath = path.join(projectRoot, 'src', 'data', 'public', 'promote.json');
-  const promoteContentPath = path.join(projectRoot, process.env.INDEX_BUILD_ROOT ?? 'dist', 'promote_content.json');
+  const promoteContentPath = path.resolve(projectRoot, process.env.INDEX_BUILD_ROOT ?? 'dist', 'promote_content.json');
   const promote = JSON.parse(await readFile(promotePath, 'utf8'));
   const promoteContent = JSON.parse(await readFile(promoteContentPath, 'utf8'));
   const existingIds = [

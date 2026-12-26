@@ -334,7 +334,7 @@ test('sub-site promotions publish active flags and complete localized content', 
 });
 
 test('published promote_content.json is minified and gives each entry distinct tier src values', async () => {
-  const raw = await readFile(path.join(process.cwd(), process.env.INDEX_BUILD_ROOT ?? 'dist', 'promote_content.json'), 'utf8');
+  const raw = await readFile(path.resolve(process.cwd(), process.env.INDEX_BUILD_ROOT ?? 'dist', 'promote_content.json'), 'utf8');
   const payload = JSON.parse(raw);
 
   assert.equal(raw, JSON.stringify(payload));
