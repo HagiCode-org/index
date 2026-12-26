@@ -7,6 +7,7 @@ import PromotoBanner from '@hagicode/hagilight-core/PromotoBanner';
 import { promoteContentPayload } from '@/data/promote-content-source';
 import { getLocaleNamespace, getString } from '@/i18n/runtime';
 import '@/styles/global.css';
+import ColorScheme from '@/components/ColorScheme.astro';
 
 const copy = getLocaleNamespace('promoto');
 const pageTitle = getString(copy, 'metadata.title');
@@ -16,8 +17,9 @@ const rawPayloadPath = '/promote.json';
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
   <head>
+    <ColorScheme />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>

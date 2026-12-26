@@ -1,0 +1,15 @@
+---
+// Sets the `dark` class on <html> from the visitor's prefers-color-scheme, before first paint.
+// The page is marked `dark` by default, so visitors without JavaScript keep the dark look.
+---
+
+<script is:inline>
+  (function () {
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    function apply() {
+      document.documentElement.classList.toggle('dark', media.matches);
+    }
+    apply();
+    media.addEventListener('change', apply);
+  })();
+</script>

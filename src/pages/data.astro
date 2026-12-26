@@ -9,6 +9,7 @@ import PromotoBanner from '@hagicode/hagilight-core/PromotoBanner';
 import { loadAboutPayload } from '@/lib/load-about';
 import { loadIndexCatalog } from '@/lib/load-index-catalog';
 import '@/styles/global.css';
+import ColorScheme from '@/components/ColorScheme.astro';
 
 const catalog = await loadIndexCatalog();
 const about = loadAboutPayload();
@@ -52,8 +53,9 @@ const dataSurfaces = [
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
   <head>
+    <ColorScheme />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>

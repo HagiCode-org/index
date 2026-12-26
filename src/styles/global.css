@@ -1,30 +1,49 @@
 @layer reset, base, components;
 
+/* Token values from @hagicode/ui: light on :root, dark on .dark. Index has no Tailwind, so theme.css alone. */
+@import '@hagicode/ui/theme.css';
+
+/*
+ * Brand overrides (@hagicode/ui README, "Brand colors"), set in both :root and .dark.
+ * Accent fills use --primary, accent text uses --primary-text, accent lines and focus rings use --ring.
+ * Unlayered on purpose: theme.css is unlayered, so layered rules would lose to it.
+ */
 :root {
-  --bg: #000000;
-  --surface: #0b0b0b;
-  --surface-strong: #141414;
-  --surface-soft: #1b1b1b;
-  --line: rgba(65, 65, 65, 0.8);
-  --line-soft: #343434;
-  --text: #ffffff;
-  --muted: #a0a0a0;
-  --muted-strong: #cfcfcf;
-  --accent: #faff69;
-  --accent-soft: #f4f692;
-  --accent-deep: #161600;
-  --accent-border: #4f5100;
+  --primary: #faff69;
+  --primary-foreground: #151515;
+  --primary-text: #4f5100;
+  --ring: #4f5100;
+  color-scheme: light;
+
   --cta: #166534;
   --cta-deep: #14572f;
+  --cta-foreground: #ffffff;
+  --accent-border: #4f5100;
+  --accent-soft: var(--primary-text);
+  --accent-tint: color-mix(in srgb, var(--primary) 18%, var(--background));
+  --shadow-ink: #000000;
+
+  /* The index's own names, mapped onto the tokens. */
+  --bg: var(--background);
+  --surface: var(--card);
+  --surface-strong: var(--popover);
+  --surface-soft: color-mix(in oklab, var(--card) 94%, var(--foreground));
+  --line: var(--border);
+  --line-soft: var(--input);
+  --text: var(--foreground);
+  --muted: var(--muted-foreground);
+  --muted-strong: color-mix(in oklab, var(--foreground) 82%, var(--muted-foreground));
+  --accent: var(--primary-text);
+
   --shadow-1:
-    0 1px 3px rgba(0, 0, 0, 0.4),
-    0 1px 2px rgba(0, 0, 0, 0.3);
+    0 1px 3px color-mix(in srgb, var(--shadow-ink) 40%, transparent),
+    0 1px 2px color-mix(in srgb, var(--shadow-ink) 30%, transparent);
   --shadow-2:
-    0 10px 15px -3px rgba(0, 0, 0, 0.45),
-    0 4px 6px -4px rgba(0, 0, 0, 0.4);
+    0 10px 15px -3px color-mix(in srgb, var(--shadow-ink) 45%, transparent),
+    0 4px 6px -4px color-mix(in srgb, var(--shadow-ink) 40%, transparent);
   --shadow-inset:
-    0 4px 4px rgba(0, 0, 0, 0.16),
-    inset 0 4px 25px rgba(0, 0, 0, 0.36);
+    0 4px 4px color-mix(in srgb, var(--shadow-ink) 16%, transparent),
+    inset 0 4px 25px color-mix(in srgb, var(--shadow-ink) 36%, transparent);
   --radius-sm: 4px;
   --radius-md: 8px;
   --page-width: 1600px;
@@ -51,6 +70,27 @@
     "Cascadia Mono",
     "Liberation Mono",
     monospace;
+}
+
+/*
+ * Dark: the index's original black palette, as token overrides. Applied by the .dark class,
+ * which src/components/ColorScheme.astro sets from prefers-color-scheme (no toggle yet).
+ */
+.dark {
+  color-scheme: dark;
+  --primary: #faff69;
+  --primary-foreground: #151515;
+  --primary-text: #faff69;
+  --ring: #faff69;
+  --accent-soft: #f4f692;
+  --accent-tint: #161600;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0b0b0b;
+  --popover: #141414;
+  --muted-foreground: #a0a0a0;
+  --border: rgb(65 65 65 / 0.8);
+  --input: #343434;
 }
 
 @layer reset {
@@ -115,9 +155,9 @@
 
   body {
     background:
-      radial-gradient(circle at top right, rgba(250, 255, 105, 0.1), transparent 24%),
-      radial-gradient(circle at top left, rgba(22, 101, 52, 0.16), transparent 28%),
-      linear-gradient(180deg, #000000 0%, #030303 46%, #000000 100%);
+      radial-gradient(circle at top right, color-mix(in srgb, var(--primary) 10%, transparent), transparent 24%),
+      radial-gradient(circle at top left, color-mix(in srgb, var(--cta) 16%, transparent), transparent 28%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg) 46%, var(--bg) 100%);
     color: var(--text);
     font-family: var(--font-body);
     line-height: 1.58;
@@ -131,10 +171,10 @@
     z-index: -2;
     pointer-events: none;
     background:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      linear-gradient(90deg, color-mix(in srgb, var(--foreground) 3%, transparent) 1px, transparent 1px),
+      linear-gradient(color-mix(in srgb, var(--foreground) 2.5%, transparent) 1px, transparent 1px);
     background-size: 48px 48px;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.66), transparent 92%);
+    mask-image: linear-gradient(180deg, color-mix(in srgb, var(--shadow-ink) 66%, transparent), transparent 92%);
   }
 
   body::after {
@@ -144,7 +184,7 @@
     height: 160px;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(180deg, transparent, rgba(250, 255, 105, 0.04));
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--primary) 4%, transparent));
   }
 
   code {
@@ -206,7 +246,7 @@
   .promoto-state,
   .promoto-meta-card {
     background:
-      linear-gradient(180deg, rgba(20, 20, 20, 0.96) 0%, rgba(8, 8, 8, 0.99) 100%);
+      linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 96%, transparent) 0%, color-mix(in srgb, var(--surface) 99%, transparent) 100%);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-1);
   }
@@ -251,8 +291,8 @@
     display: grid;
     place-items: center;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--accent);
-    background: #000000;
+    border: 1px solid var(--ring);
+    background: var(--bg);
     color: var(--accent);
     font-family: var(--font-display);
     font-size: 1.6rem;
@@ -294,7 +334,7 @@
     padding: 0 14px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--accent-border);
-    background: rgba(20, 20, 20, 0.84);
+    background: color-mix(in srgb, var(--surface-strong) 84%, transparent);
     color: var(--text);
     transition:
       transform 180ms ease,
@@ -306,8 +346,8 @@
   .header-link:hover,
   .header-link:focus-visible {
     transform: translateY(-2px);
-    border-color: var(--accent);
-    background: #141414;
+    border-color: var(--ring);
+    background: var(--surface-strong);
     color: var(--accent);
   }
 
@@ -317,7 +357,7 @@
   .about-link-chip:focus-visible,
   .promoto-filter-option input:focus-visible + span,
   .promoto-search-field input:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
 
@@ -339,7 +379,7 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 6px;
-    background: linear-gradient(180deg, var(--accent) 0%, var(--cta) 100%);
+    background: linear-gradient(180deg, var(--primary) 0%, var(--cta) 100%);
   }
 
   .hero-panel::after {
@@ -349,7 +389,7 @@
     width: 320px;
     height: 320px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(250, 255, 105, 0.1), transparent 68%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--primary) 10%, transparent), transparent 68%);
     pointer-events: none;
   }
 
@@ -530,29 +570,29 @@
   }
 
   .button-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #151515;
+    background: var(--primary);
+    border-color: var(--ring);
+    color: var(--primary-foreground);
     font-weight: 700;
   }
 
   .button-primary:hover,
   .button-primary:focus-visible {
-    background: #1d1d1d;
-    border-color: var(--accent);
+    background: var(--surface-soft);
+    border-color: var(--ring);
     color: var(--accent);
   }
 
   .button-secondary {
     background: var(--cta);
     border-color: var(--cta);
-    color: #ffffff;
+    color: var(--cta-foreground);
     font-weight: 700;
   }
 
   .button-secondary:hover,
   .button-secondary:focus-visible {
-    background: #1d1d1d;
+    background: var(--surface-soft);
     border-color: var(--cta);
     color: var(--accent-soft);
   }
@@ -565,13 +605,13 @@
 
   .button-tertiary:hover,
   .button-tertiary:focus-visible {
-    background: #141414;
-    border-color: var(--accent);
+    background: var(--surface-strong);
+    border-color: var(--ring);
     color: var(--accent);
   }
 
   .button-disabled {
-    background: #101010;
+    background: var(--surface-strong);
     border-color: var(--line-soft);
     color: var(--muted);
     cursor: not-allowed;
@@ -630,7 +670,7 @@
     padding: 16px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
-    background: rgba(20, 20, 20, 0.88);
+    background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
     box-shadow: var(--shadow-inset);
   }
 
@@ -678,7 +718,7 @@
     padding: 0 12px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--accent-border);
-    background: rgba(20, 20, 20, 0.84);
+    background: color-mix(in srgb, var(--surface-strong) 84%, transparent);
     color: var(--muted-strong);
     overflow-wrap: anywhere;
   }
@@ -715,7 +755,7 @@
   .promoto-card:hover,
   .promoto-card:focus-within {
     transform: translateY(-3px);
-    border-color: var(--accent);
+    border-color: var(--ring);
     color: var(--accent);
     box-shadow: var(--shadow-2);
   }
@@ -737,7 +777,7 @@
   .hero-signal-card {
     border: 1px solid var(--accent-border);
     background:
-      linear-gradient(180deg, rgba(22, 22, 0, 0.46) 0%, rgba(10, 10, 10, 0.98) 70%);
+      linear-gradient(180deg, color-mix(in srgb, var(--accent-tint) 46%, transparent) 0%, color-mix(in srgb, var(--surface) 98%, transparent) 70%);
   }
 
   .hero-signal-card h2 {
@@ -781,7 +821,7 @@
     padding: 0 10px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--accent-border);
-    background: rgba(22, 22, 0, 0.44);
+    background: color-mix(in srgb, var(--accent-tint) 44%, transparent);
     color: var(--accent-soft);
     letter-spacing: 0.12em;
   }
@@ -824,8 +864,8 @@
 
   .portal-group-card {
     background:
-      linear-gradient(180deg, rgba(18, 18, 18, 0.98), rgba(0, 0, 0, 0.98)),
-      linear-gradient(90deg, rgba(250, 255, 105, 0.04), transparent 32%);
+      linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 98%, transparent), color-mix(in srgb, var(--bg) 98%, transparent)),
+      linear-gradient(90deg, color-mix(in srgb, var(--primary) 4%, transparent), transparent 32%);
   }
 
   .portal-snapshot-grid {
@@ -877,7 +917,7 @@
     border-radius: var(--radius-md);
     border: 1px solid var(--accent-border);
     background:
-      linear-gradient(180deg, rgba(22, 22, 0, 0.5), rgba(9, 9, 9, 0.98));
+      linear-gradient(180deg, color-mix(in srgb, var(--accent-tint) 50%, transparent), color-mix(in srgb, var(--surface) 98%, transparent));
     display: grid;
     gap: 14px;
   }
@@ -896,8 +936,8 @@
   .about-overview-card {
     border-color: var(--accent-border);
     background:
-      radial-gradient(circle at top right, rgba(250, 255, 105, 0.12), transparent 34%),
-      linear-gradient(180deg, rgba(18, 18, 18, 0.98), rgba(0, 0, 0, 0.99));
+      radial-gradient(circle at top right, color-mix(in srgb, var(--primary) 12%, transparent), transparent 34%),
+      linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 98%, transparent), color-mix(in srgb, var(--bg) 99%, transparent));
   }
 
   .about-overview-kicker,
@@ -929,7 +969,7 @@
   .history-file-item {
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
-    background: rgba(16, 16, 16, 0.92);
+    background: color-mix(in srgb, var(--surface-strong) 92%, transparent);
   }
 
   .about-link-chip {
@@ -978,8 +1018,8 @@
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
     background:
-      radial-gradient(circle at top left, rgba(250, 255, 105, 0.08), transparent 36%),
-      #050505;
+      radial-gradient(circle at top left, color-mix(in srgb, var(--primary) 8%, transparent), transparent 36%),
+      var(--bg);
   }
 
   .about-qr-frame img {
@@ -998,7 +1038,7 @@
     border-style: solid;
     border-color: var(--accent-border);
     background:
-      linear-gradient(180deg, rgba(22, 22, 0, 0.4), rgba(8, 8, 8, 0.98));
+      linear-gradient(180deg, color-mix(in srgb, var(--accent-tint) 40%, transparent), color-mix(in srgb, var(--surface) 98%, transparent));
   }
 
   .history-panel {
@@ -1012,7 +1052,7 @@
     border: 1px solid var(--accent-border);
     border-radius: var(--radius-sm);
     background:
-      linear-gradient(180deg, rgba(250, 255, 105, 0.08), rgba(8, 8, 8, 0.94));
+      linear-gradient(180deg, color-mix(in srgb, var(--primary) 8%, transparent), color-mix(in srgb, var(--surface) 94%, transparent));
     color: var(--text);
     font-size: 0.98rem;
     line-height: 1.7;
@@ -1108,7 +1148,7 @@
     width: 320px;
     height: 320px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(250, 255, 105, 0.1), transparent 70%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--primary) 10%, transparent), transparent 70%);
     pointer-events: none;
   }
 
@@ -1216,7 +1256,7 @@
     padding: 0 14px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
-    background: rgba(20, 20, 20, 0.92);
+    background: color-mix(in srgb, var(--surface-strong) 92%, transparent);
     color: var(--muted);
     transition:
       transform 180ms ease,
@@ -1227,14 +1267,14 @@
 
   .promoto-filter-option:hover span {
     transform: translateY(-2px);
-    border-color: var(--accent);
+    border-color: var(--ring);
     color: var(--text);
   }
 
   .promoto-filter-option input:checked + span {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #151515;
+    background: var(--primary);
+    border-color: var(--ring);
+    color: var(--primary-foreground);
     font-weight: 700;
   }
 
@@ -1284,7 +1324,7 @@
     padding: 0 16px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
-    background: rgba(14, 14, 14, 0.96);
+    background: color-mix(in srgb, var(--surface-strong) 96%, transparent);
   }
 
   .promoto-card-grid {
@@ -1306,8 +1346,8 @@
     display: grid;
     place-items: center;
     background:
-      radial-gradient(circle at top left, rgba(250, 255, 105, 0.12), transparent 28%),
-      linear-gradient(180deg, rgba(20, 20, 20, 0.96), rgba(6, 6, 6, 0.98));
+      radial-gradient(circle at top left, color-mix(in srgb, var(--primary) 12%, transparent), transparent 28%),
+      linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 96%, transparent), color-mix(in srgb, var(--bg) 98%, transparent));
     border-bottom: 1px solid var(--line);
   }
 
@@ -1319,8 +1359,8 @@
 
   .promoto-image-frame[data-missing-image="true"] {
     background:
-      radial-gradient(circle at top left, rgba(79, 81, 0, 0.24), transparent 30%),
-      #0a0a0a;
+      radial-gradient(circle at top left, color-mix(in srgb, var(--accent-border) 24%, transparent), transparent 30%),
+      var(--surface);
   }
 
   .promoto-missing-image {
@@ -1363,27 +1403,27 @@
   }
 
   .promoto-platform-badge {
-    background: rgba(20, 20, 20, 0.88);
+    background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
     color: var(--accent);
     text-transform: uppercase;
     letter-spacing: 0.12em;
   }
 
   .promoto-quality-badge {
-    background: rgba(20, 20, 20, 0.88);
+    background: color-mix(in srgb, var(--surface-strong) 88%, transparent);
     color: var(--muted);
   }
 
   .promoto-quality-complete {
     border-color: var(--cta);
-    background: rgba(20, 87, 47, 0.32);
-    color: #ffffff;
+    background: color-mix(in srgb, var(--cta-deep) 32%, transparent);
+    color: var(--cta-foreground);
   }
 
   .promoto-quality-missing-image,
   .promoto-quality-missing-text {
     border-color: var(--accent-border);
-    background: rgba(22, 22, 0, 0.44);
+    background: color-mix(in srgb, var(--accent-tint) 44%, transparent);
     color: var(--accent-soft);
   }
 
@@ -1418,10 +1458,10 @@
     gap: 14px;
     padding: 18px;
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(250, 255, 105, 0.14);
+    border: 1px solid color-mix(in srgb, var(--primary) 14%, transparent);
     background:
-      radial-gradient(circle at top left, rgba(250, 255, 105, 0.12), transparent 32%),
-      rgba(16, 16, 16, 0.94);
+      radial-gradient(circle at top left, color-mix(in srgb, var(--primary) 12%, transparent), transparent 32%),
+      color-mix(in srgb, var(--surface-strong) 94%, transparent);
   }
 
   .promoto-selected-locale-head {
@@ -1459,8 +1499,8 @@
     min-height: 40px;
     padding: 0 10px;
     border-radius: 999px;
-    border: 1px solid rgba(250, 255, 105, 0.16);
-    background: rgba(250, 255, 105, 0.08);
+    border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent);
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
     color: var(--accent);
     font-size: 0.78rem;
     font-weight: 700;

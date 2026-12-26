@@ -6,6 +6,7 @@ import VersionHistoryPage from '@/components/VersionHistoryPage.astro';
 import PromotoBanner from '@hagicode/hagilight-core/PromotoBanner';
 import { loadPackageHistory } from '@/lib/load-package-history';
 import '@/styles/global.css';
+import ColorScheme from '@/components/ColorScheme.astro';
 
 const page = await loadPackageHistory('desktop');
 const pageTitle = `${page.title} | HagiCode Index`;
@@ -14,8 +15,9 @@ const canonicalUrl = 'https://index.hagicode.com/desktop/history/';
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
   <head>
+    <ColorScheme />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>

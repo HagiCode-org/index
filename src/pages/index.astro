@@ -9,6 +9,7 @@ import { formatI18n, getLocaleNamespace, getString } from '@/i18n/runtime';
 import { loadIndexCatalog } from '@/lib/load-index-catalog';
 import { loadSitesCatalog } from '@/lib/load-sites-catalog';
 import '@/styles/global.css';
+import ColorScheme from '@/components/ColorScheme.astro';
 
 const copy = getLocaleNamespace('hagindex');
 const sitesCatalog = await loadSitesCatalog();
@@ -89,8 +90,9 @@ const canonicalUrl = 'https://index.hagicode.com/';
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
   <head>
+    <ColorScheme />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
