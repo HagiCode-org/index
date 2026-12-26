@@ -1,0 +1,1 @@
+import{n as e}from"./analytics-events.Ci6ssndZ.js";import{t}from"./preload-helper.DygEbaNj.js";e(),document.querySelector(`script[data-hagilight-analytics]`)&&t(()=>import(`./consent-gate.qlDCYXUq.js`).then(e=>e.t).then(e=>e.mountConsentGate()),[]);
