@@ -1,4 +1,6 @@
 ---
+import QQGroup from '@hagicode/hagilight-core/QQGroup';
+import { DEFAULT_RENDER_LOCALE } from '@/i18n/config';
 import type { SitesCatalogEntry } from '@/lib/load-sites-catalog';
 import { getLocaleNamespace, getString } from '@/i18n/runtime';
 
@@ -44,6 +46,10 @@ const copy = getLocaleNamespace('hagindex');
         <a class="button button-secondary" href={dataPagePath}>
           {getString(copy, 'hero.actions.dataMirror')}
         </a>
+      </div>
+
+      <div class="portal-hero__community">
+        <QQGroup locale={DEFAULT_RENDER_LOCALE} />
       </div>
 
       <div class="hero-route-strip" aria-label={getString(copy, 'hero.routesAria')}>
@@ -103,3 +109,13 @@ const copy = getLocaleNamespace('hagindex');
     </div>
   </div>
 </section>
+
+<style>
+  .portal-hero__community {
+    --hagilight-qq-surface: var(--surface-strong);
+    --hagilight-qq-text: var(--text);
+    --hagilight-qq-accent: var(--accent);
+    --hagilight-qq-on-accent: var(--accent-deep);
+    margin-block: 0.75rem;
+  }
+</style>
