@@ -1077,6 +1077,7 @@
 
   .history-latest-card {
     gap: 18px;
+    padding: 18px;
     border-color: var(--accent-border);
   }
 
