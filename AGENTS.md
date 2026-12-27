@@ -38,6 +38,7 @@ Requires Node.js 24+. `build`, `validate` and `test` first run `prepare:generate
 ## Key Paths
 
 - `src/pages/`: Astro routes
+- `src/pages/404.astro`: the page ESA serves for missing files (`esa.jsonc` sets `notFoundStrategy: 404Page`); keep it self-contained, since requests for missing assets receive its body too
 - `src/data/public/`: source-of-truth JSON assets (index-catalog.json)
 - `src/data/sites-catalog.json`: internal portal site catalog, read only by the homepage; not published
 - `src/data/secondary-professions.catalog.json` + `src/data/agent-cli-presets.yaml`: inputs of `sync:secondary-professions`, which writes `public/secondary-professions/index.json` (the script asserts agent CLI family coverage from the presets file)
