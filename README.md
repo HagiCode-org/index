@@ -15,7 +15,7 @@
 
 ## 公开 JSON 资产
 
-`/index-catalog.json` 是公开 JSON 资产目录，列出下面这些入口，供程序发现和核对。这些 URL 保持稳定。
+`/index-catalog.json` 是公开 JSON 资产目录，供程序发现和核对。下表是站点发布的公开 JSON 路由，其中 `/legal-documents.json`、`/live-broadcast.json`、`/tips-<locale>.json` 和目录自身未列入该目录。这些 URL 保持稳定。
 
 | 路由 | 内容 |
 | --- | --- |
