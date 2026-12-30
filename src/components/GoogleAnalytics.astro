@@ -1,4 +1,5 @@
 ---
+import { DEFAULT_GOOGLE_ANALYTICS_ID } from '@hagicode/hagilight-core/analytics-setup';
 /**
  * Google Analytics 4 for this site. Delegates to the shared Hagilight component, which
  * loads gtag in production builds only, exposes window.gtag, and installs the click-event
@@ -6,7 +7,7 @@
  */
 import CoreGoogleAnalytics from '@hagicode/hagilight-core/GoogleAnalytics';
 
-const measurementId = 'G-EN03FMT2Q4';
+const measurementId = DEFAULT_GOOGLE_ANALYTICS_ID;
 ---
 
 <CoreGoogleAnalytics measurementId={measurementId} consent />

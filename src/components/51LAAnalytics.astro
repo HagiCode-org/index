@@ -1,11 +1,12 @@
 ---
+import { DEFAULT_FIFTY_ONE_LA_ID } from '@hagicode/hagilight-core/analytics-setup';
 /**
  * 51LA analytics for this site. Delegates to the shared Hagilight component, which
  * loads the 51LA SDK in production builds only.
  */
 import CoreAnalytics51LA from '@hagicode/hagilight-core/Analytics51LA';
 
-const siteId = 'L6b88a5yK4h2Xnci';
+const siteId = DEFAULT_FIFTY_ONE_LA_ID;
 ---
 
 <CoreAnalytics51LA siteId={siteId} consent />
