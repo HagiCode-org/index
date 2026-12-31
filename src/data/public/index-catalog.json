@@ -39,6 +39,17 @@
       "sourceUrl": "https://github.com/HagiCode-org/site/tree/main/repos/hagicode-desktop"
     },
     {
+      "id": "mac-packages",
+      "title": "HagiCode macOS Full Packages",
+      "description": "镜像发布 HagiCode macOS 整合包(内置 Server)的 index.json 稳定入口。",
+      "path": "/mac/index.json",
+      "category": "packages",
+      "sourceRepo": "repos/mac_packer",
+      "lastUpdated": "2026-12-31T00:00:00.000Z",
+      "status": "published",
+      "sourceUrl": "https://github.com/HagiCode-org/mac_packer"
+    },
+    {
       "id": "agent-templates",
       "title": "Agent Templates",
       "description": "镜像发布 SOUL 模板目录的稳定 JSON 入口。",

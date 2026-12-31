@@ -1019,9 +1019,11 @@ async function createValidationFixture({
   await mkdir(path.join(distDir, 'secondary-professions'), { recursive: true });
   await mkdir(path.join(routeSourceDir, 'server'), { recursive: true });
   await mkdir(path.join(routeSourceDir, 'desktop'), { recursive: true });
+  await mkdir(path.join(routeSourceDir, 'mac'), { recursive: true });
   await mkdir(path.join(routeSourceDir, 'steam'), { recursive: true });
   await mkdir(path.join(distDir, 'server'), { recursive: true });
   await mkdir(path.join(distDir, 'desktop'), { recursive: true });
+  await mkdir(path.join(distDir, 'mac'), { recursive: true });
   await mkdir(path.join(distDir, 'steam'), { recursive: true });
   await writeFile(
     path.join(scriptsDir, 'validate-catalog.mjs'),
@@ -1092,6 +1094,7 @@ async function createValidationFixture({
   await writeFile(path.join(routeSourceDir, 'promote_content.json'), JSON.stringify(promoteContent), 'utf8');
   await writeFile(path.join(routeSourceDir, 'server', 'index.json'), managedIndexFixture, 'utf8');
   await writeFile(path.join(routeSourceDir, 'desktop', 'index.json'), managedIndexFixture, 'utf8');
+  await writeFile(path.join(routeSourceDir, 'mac', 'index.json'), managedIndexFixture, 'utf8');
   await writeFile(path.join(routeSourceDir, 'steam', 'index.json'), JSON.stringify(steam), 'utf8');
   await writeFile(path.join(distDir, 'index-catalog.json'), JSON.stringify(catalog), 'utf8');
   await writeFile(path.join(distDir, 'design.json'), JSON.stringify(design), 'utf8');
@@ -1110,6 +1113,7 @@ async function createValidationFixture({
   await writeFile(path.join(distDir, 'about.json'), JSON.stringify(about), 'utf8');
   await writeFile(path.join(distDir, 'server', 'index.json'), managedIndexFixture, 'utf8');
   await writeFile(path.join(distDir, 'desktop', 'index.json'), managedIndexFixture, 'utf8');
+  await writeFile(path.join(distDir, 'mac', 'index.json'), managedIndexFixture, 'utf8');
   await writeFile(path.join(distDir, 'steam', 'index.json'), JSON.stringify(steam), 'utf8');
   await writeFile(path.join(distDir, 'agent-templates', 'index.json'), JSON.stringify({
     version: '1.0.0',
@@ -1272,6 +1276,7 @@ test('catalog exposes managed server and desktop entries', async () => {
     'presets-catalog',
     'server-packages',
     'desktop-packages',
+    'mac-packages',
     'agent-templates',
     'character-templates',
     'about',

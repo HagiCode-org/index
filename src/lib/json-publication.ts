@@ -19,6 +19,7 @@ export const fileBackedRouteMappedJsonPaths = [
   '/tips-ru-RU.json',
   '/server/index.json',
   '/desktop/index.json',
+  '/mac/index.json',
 ] as const;
 
 export const generatedRouteMappedJsonPaths = [

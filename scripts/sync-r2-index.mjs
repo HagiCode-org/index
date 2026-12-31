@@ -60,6 +60,24 @@ export const MANAGED_SOURCE_REGISTRY = Object.freeze([
       sourceUrl: 'https://github.com/HagiCode-org/site/tree/main/repos/hagicode-desktop',
     }),
   }),
+  Object.freeze({
+    id: 'mac',
+    // Published by mac_packer; until its bucket exists the committed empty index stays.
+    optional: true,
+    envVar: 'MAC_R2_INDEX_SYNC_URL',
+    defaultRemoteUrl: 'https://dl-mac.hagicode.com/index.json',
+    preferredDownloadHost: 'dl-mac.hagicode.com',
+    targetPath: '/mac/index.json',
+    catalogEntryId: 'mac-packages',
+    catalog: Object.freeze({
+      title: 'HagiCode macOS Full Packages',
+      description: '镜像发布 HagiCode macOS 整合包(内置 Server)的 index.json 稳定入口。',
+      category: 'packages',
+      sourceRepo: 'repos/mac_packer',
+      status: 'published',
+      sourceUrl: 'https://github.com/HagiCode-org/mac_packer',
+    }),
+  }),
 ]);
 
 const managedEntryIds = new Set(MANAGED_SOURCE_REGISTRY.map((source) => source.catalogEntryId));
@@ -472,7 +490,21 @@ export async function syncManagedIndexes(options = {}) {
   for (const source of sources) {
     const currentEntry = managedEntries.get(source.catalogEntryId);
     const localAsset = await loadLocalAsset(projectRoot, source.relativeTargetFile);
-    const probe = await probeRemoteMetadata(source, fetchImpl, logger);
+    let probe;
+    let fetched = null;
+    try {
+      probe = await probeRemoteMetadata(source, fetchImpl, logger);
+      if (source.optional) {
+        fetched = await downloadRemoteIndex(source, fetchImpl);
+      }
+    } catch (error) {
+      if (!source.optional || error.exitCode !== EXIT_CODES.DOWNLOAD_FAILED) {
+        throw error;
+      }
+
+      logger.warn(`[skip] ${source.id}: not reachable, keeping the local mirror.`);
+      continue;
+    }
 
     if (probe.lastModified && currentEntry?.lastUpdated === probe.lastModified && localAsset.exists) {
       logger.info(`[skip] ${source.id}: metadata unchanged at ${probe.lastModified}.`);
@@ -484,7 +516,7 @@ export async function syncManagedIndexes(options = {}) {
       continue;
     }
 
-    const remote = await downloadRemoteIndex(source, fetchImpl);
+    const remote = fetched ?? await downloadRemoteIndex(source, fetchImpl);
     const snapshotTime = probe.lastModified ?? remote.lastModified ?? now.toISOString();
     const contentChanged = !localAsset.exists || localAsset.normalized !== remote.normalized;
     const metadataChanged = currentEntry?.lastUpdated !== snapshotTime;
@@ -512,7 +544,7 @@ export async function syncManagedIndexes(options = {}) {
   }
 
   for (const source of sources) {
-    if (!nextManagedEntries.has(source.catalogEntryId)) {
+    if (!nextManagedEntries.has(source.catalogEntryId) && !source.optional) {
       const currentEntry = managedEntries.get(source.catalogEntryId);
       const fallbackUpdatedAt = currentEntry?.lastUpdated ?? now.toISOString();
       nextManagedEntries.set(

@@ -39,6 +39,7 @@ const fileBackedRouteMappedJsonPaths = [
   '/tips-ru-RU.json',
   '/server/index.json',
   '/desktop/index.json',
+  '/mac/index.json',
 ];
 const generatedRouteMappedJsonPaths = [
   '/about.json',
@@ -1091,6 +1092,7 @@ export async function validateCatalog({ publishedRoot = resolvePublishedRoot() }
   await validatePromoteImageChains(promoteContentPayload, publishedRoot);
   await assertPublishedRoute('/server/index.json', publishedRoot);
   await assertPublishedRoute('/desktop/index.json', publishedRoot);
+  await assertPublishedRoute('/mac/index.json', publishedRoot);
   const steamPayload = await assertPublishedRoute('/steam/index.json', publishedRoot);
   validateSteamContract(steamPayload);
   validateAboutContract(await assertPublishedRoute('/about.json', publishedRoot));

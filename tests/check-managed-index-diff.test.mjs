@@ -13,8 +13,10 @@ const sourceRoot = 'src/data/public';
 const serverPath = `${sourceRoot}/server/index.json`;
 const desktopPath = `${sourceRoot}/desktop/index.json`;
 const catalogPath = `${sourceRoot}/index-catalog.json`;
+const macPath = `${sourceRoot}/mac/index.json`;
 
 const baseline = {
+  [macPath]: { updatedAt: 'old', versions: [] },
   [serverPath]: {
     updatedAt: 'old',
     packages: [{ version: '1.0.0', assets: [{ lastModified: 'old', url: '/server.zip' }] }],
@@ -43,6 +45,7 @@ async function fixture(t) {
 
   await mkdir(path.join(projectRoot, sourceRoot, 'server'), { recursive: true });
   await mkdir(path.join(projectRoot, sourceRoot, 'desktop'), { recursive: true });
+  await mkdir(path.join(projectRoot, sourceRoot, 'mac'), { recursive: true });
   for (const [relativePath, value] of Object.entries(baseline)) {
     await writeSnapshot(projectRoot, relativePath, value);
   }

@@ -22,6 +22,7 @@
 | `/index-catalog.json` | 公开 JSON 资产目录 |
 | `/server/index.json` | HagiCode Server 包索引 |
 | `/desktop/index.json` | HagiCode Desktop 包索引 |
+| `/mac/index.json` | HagiCode macOS 整合包索引（由 `mac_packer` 发布，发布前为空） |
 | `/presets/index.json` | Claude Code 提供商预设与入口索引 |
 | `/agent-templates/index.json` | SOUL 模板目录 |
 | `/character-templates/index.json` | 角色模板目录，兼容 curated 与 universal 两种应用模式 |
