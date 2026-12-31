@@ -1,3 +1,5 @@
+import { QQ_GROUPS } from '@hagicode/hagilight-core/qq-group';
+
 export const aboutImageIds = ['douyin', 'feishu', 'wechat-account'] as const;
 
 export type AboutImageId = (typeof aboutImageIds)[number];
@@ -171,7 +173,7 @@ export const aboutSource = {
       regionPriority: 'china-first',
       description: '点击链接加入群聊【HagiCode】。',
       value: '610394020',
-      url: 'https://qm.qq.com/q/ZWPYvrYRYQ',
+      url: QQ_GROUPS.main.joinUrl,
     },
     {
       id: 'feishu-group',

@@ -180,7 +180,7 @@ function buildAboutFixture() {
         label: 'QQ群',
         regionPriority: 'china-first',
         value: '610394020',
-        url: 'https://qm.qq.com/q/ZWPYvrYRYQ',
+        url: 'https://qm.qq.com/q/Fwb0o094kw',
       },
       {
         id: 'feishu-group',
