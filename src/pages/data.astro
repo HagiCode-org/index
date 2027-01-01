@@ -10,6 +10,7 @@ import { loadAboutPayload } from '@/lib/load-about';
 import { loadIndexCatalog } from '@/lib/load-index-catalog';
 import '@/styles/global.css';
 import ColorScheme from '@/components/ColorScheme.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
 
 const catalog = await loadIndexCatalog();
 const about = loadAboutPayload();
@@ -69,17 +70,14 @@ const dataSurfaces = [
   </head>
   <body>
     <div class="page-shell">
-      <header class="site-header">
-        <a class="brand-mark" href="/">H</a>
-        <div>
-          <p class="brand-name">HagiCode Index Data</p>
-          <p class="brand-subtitle">Legacy data mirror and JSON inspection page</p>
-        </div>
-        <nav class="site-header-actions" aria-label="数据页快捷入口">
-          <a class="header-link" href="/">返回站点门户</a>
-          <a class="header-link" href="/index-catalog.json" target="_blank" rel="noopener">目录 JSON</a>
-        </nav>
-      </header>
+      <SiteHeader
+        brandName="HagiCode Index Data"
+        brandSubtitle="Legacy data mirror and JSON inspection page"
+        links={[
+          { href: '/', label: '返回站点门户' },
+          { href: '/index-catalog.json', label: '目录 JSON', external: true },
+        ]}
+      />
 
       <main class="page-content">
         <IndexHero

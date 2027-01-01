@@ -4,7 +4,6 @@ metadata:
 header:
   brandName: HagiCode Portal
   brandSubtitle: 사이트 내비게이션 및 공개 데이터 인계
-  navAria: 포털 바로가기
   nav:
     dataPage: 데이터
     catalogJson: 카탈로그 JSON 보기

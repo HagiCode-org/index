@@ -2,10 +2,8 @@ metadata:
   title: "HagiCode Promoto Showcase"
   description: "HagiCode Promoto 内容展示台，用于集中检查推广条目、本地化文案、平台链接与图片渲染结果。"
 header:
-  brandAria: "返回 HagiCode Index 门户"
   brandName: "HagiCode Promoto Showcase"
   brandSubtitle: "推广内容与渲染素材检查台"
-  navAria: "Promoto 页面快捷入口"
   nav:
     portal: "返回门户"
     dataPage: "数据页"

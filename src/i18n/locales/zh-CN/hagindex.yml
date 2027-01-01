@@ -4,7 +4,6 @@ metadata:
 header:
   brandName: "HagiCode Portal"
   brandSubtitle: "站点导航与公开数据交接"
-  navAria: "门户快捷入口"
   nav:
     dataPage: "数据页"
     catalogJson: "查看目录 JSON"

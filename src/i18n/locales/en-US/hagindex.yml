@@ -4,7 +4,6 @@ metadata:
 header:
   brandName: "HagiCode Portal"
   brandSubtitle: "Site navigation and public data handoff"
-  navAria: "Portal shortcuts"
   nav:
     dataPage: "Data"
     catalogJson: "View catalog JSON"

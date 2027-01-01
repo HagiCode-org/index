@@ -4,7 +4,6 @@ metadata:
 header:
   brandName: HagiCode Portal
   brandSubtitle: 站點導覽與公開資料交接
-  navAria: 門戶快捷入口
   nav:
     dataPage: 資料頁
     catalogJson: 檢視目錄 JSON

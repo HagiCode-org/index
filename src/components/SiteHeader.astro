@@ -1,0 +1,27 @@
+---
+import Header from '@hagicode/hagilight/Header';
+
+interface HeaderLink {
+  href: string;
+  label: string;
+  // Opens in a new tab. Set for the raw JSON links.
+  external?: boolean;
+}
+
+interface Props {
+  brandName: string;
+  brandSubtitle: string;
+  links: HeaderLink[];
+}
+
+const { brandName, brandSubtitle, links } = Astro.props;
+---
+
+<!-- The one header for every index page: the shared Hagilight header with the HagiCode buttons. The theme is stored
+     under index-theme; until a visitor picks one the page follows the system (see ColorScheme.astro). -->
+<Header
+  locale="zh-CN"
+  brand={{ name: brandName, subtitle: brandSubtitle, href: '/' }}
+  nav={links}
+  themeToggle={{ storageKey: 'index-theme', modes: ['light', 'dark'] }}
+/>

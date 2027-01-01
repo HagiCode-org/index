@@ -8,6 +8,7 @@ import { promoteContentPayload } from '@/data/promote-content-source';
 import { getLocaleNamespace, getString } from '@/i18n/runtime';
 import '@/styles/global.css';
 import ColorScheme from '@/components/ColorScheme.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
 
 const copy = getLocaleNamespace('promoto');
 const pageTitle = getString(copy, 'metadata.title');
@@ -33,18 +34,15 @@ const rawPayloadPath = '/promote.json';
   </head>
   <body>
     <div class="page-shell promoto-page-shell">
-      <header class="site-header">
-        <a class="brand-mark" href="/" aria-label={getString(copy, 'header.brandAria')}>H</a>
-        <div>
-          <p class="brand-name">{getString(copy, 'header.brandName')}</p>
-          <p class="brand-subtitle">{getString(copy, 'header.brandSubtitle')}</p>
-        </div>
-        <nav class="site-header-actions" aria-label={getString(copy, 'header.navAria')}>
-          <a class="header-link" href="/">{getString(copy, 'header.nav.portal')}</a>
-          <a class="header-link" href="/data/">{getString(copy, 'header.nav.dataPage')}</a>
-          <a class="header-link" href={rawPayloadPath} target="_blank" rel="noopener">{getString(copy, 'header.nav.rawJson')}</a>
-        </nav>
-      </header>
+      <SiteHeader
+        brandName={getString(copy, 'header.brandName')}
+        brandSubtitle={getString(copy, 'header.brandSubtitle')}
+        links={[
+          { href: '/', label: getString(copy, 'header.nav.portal') },
+          { href: '/data/', label: getString(copy, 'header.nav.dataPage') },
+          { href: rawPayloadPath, label: getString(copy, 'header.nav.rawJson'), external: true },
+        ]}
+      />
 
       <main class="page-content">
         <PromotoShowcase

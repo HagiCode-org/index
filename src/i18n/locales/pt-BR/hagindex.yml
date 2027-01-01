@@ -4,7 +4,6 @@ metadata:
 header:
   brandName: HagiCode Portal
   brandSubtitle: Navegação do site e entrega de dados públicos
-  navAria: Atalhos do portal
   nav:
     dataPage: Dados
     catalogJson: Ver JSON do catálogo

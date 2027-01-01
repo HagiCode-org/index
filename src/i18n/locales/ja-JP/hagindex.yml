@@ -4,7 +4,6 @@ metadata:
 header:
   brandName: HagiCode Portal
   brandSubtitle: サイトナビゲーションと公開データの引き渡し
-  navAria: ポータルのショートカット
   nav:
     dataPage: データ
     catalogJson: カタログ JSON を表示

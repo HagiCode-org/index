@@ -10,6 +10,7 @@ import { loadIndexCatalog } from '@/lib/load-index-catalog';
 import { loadSitesCatalog } from '@/lib/load-sites-catalog';
 import '@/styles/global.css';
 import ColorScheme from '@/components/ColorScheme.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
 
 const copy = getLocaleNamespace('hagindex');
 const sitesCatalog = await loadSitesCatalog();
@@ -106,17 +107,14 @@ const canonicalUrl = 'https://index.hagicode.com/';
   </head>
   <body>
     <div class="page-shell">
-      <header class="site-header">
-        <a class="brand-mark" href="/">H</a>
-        <div>
-          <p class="brand-name">{getString(copy, 'header.brandName')}</p>
-          <p class="brand-subtitle">{getString(copy, 'header.brandSubtitle')}</p>
-        </div>
-        <nav class="site-header-actions" aria-label={getString(copy, 'header.navAria')}>
-          <a class="header-link" href="/data/">{getString(copy, 'header.nav.dataPage')}</a>
-          <a class="header-link" href="/index-catalog.json" target="_blank" rel="noopener">{getString(copy, 'header.nav.catalogJson')}</a>
-        </nav>
-      </header>
+      <SiteHeader
+        brandName={getString(copy, 'header.brandName')}
+        brandSubtitle={getString(copy, 'header.brandSubtitle')}
+        links={[
+          { href: '/data/', label: getString(copy, 'header.nav.dataPage') },
+          { href: '/index-catalog.json', label: getString(copy, 'header.nav.catalogJson'), external: true },
+        ]}
+      />
 
       <main class="page-content portal-main">
         <PortalHero

@@ -2,10 +2,8 @@ metadata:
   title: "HagiCode Promoto Showcase"
   description: "프로모션 항목, 현지화된 문구, 플랫폼 링크, 렌더링된 이미지 결과를 검토하는 HagiCode Promoto 검토 화면입니다."
 header:
-  brandAria: "HagiCode Index 포털로 돌아가기"
   brandName: "HagiCode Promoto Showcase"
   brandSubtitle: "프로모션 콘텐츠 및 렌더링된 에셋 검토 화면"
-  navAria: "Promoto 페이지 바로가기"
   nav:
     portal: "포털"
     dataPage: "데이터"

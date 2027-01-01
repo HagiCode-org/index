@@ -2,10 +2,8 @@ metadata:
   title: "HagiCode Promoto Showcase"
   description: "HagiCode Promoto review surface for promotion entries, localized copy, platform links, and rendered image output."
 header:
-  brandAria: "Return to HagiCode Index portal"
   brandName: "HagiCode Promoto Showcase"
   brandSubtitle: "Promotion content and rendered asset review surface"
-  navAria: "Promoto page shortcuts"
   nav:
     portal: "Portal"
     dataPage: "Data"

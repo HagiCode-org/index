@@ -74,7 +74,7 @@
 
 /*
  * Dark: the index's original black palette, as token overrides. Applied by the .dark class,
- * which src/components/ColorScheme.astro sets from prefers-color-scheme (no toggle yet).
+ * which src/components/ColorScheme.astro sets from prefers-color-scheme (unless a choice is stored under index-theme by the header theme button).
  */
 .dark {
   color-scheme: dark;
@@ -191,11 +191,6 @@
     font-family: var(--font-mono);
     font-size: 0.92rem;
   }
-
-  a:not(.button):not(.brand-mark):hover,
-  a:not(.button):not(.brand-mark):focus-visible {
-    color: var(--accent);
-  }
 }
 
 @layer components {
@@ -223,140 +218,62 @@
     gap: 32px;
   }
 
-  .site-header,
   .hero-panel,
-  .portal-section,
-  .portal-group-card,
-  .catalog-section,
-  .about-section,
-  .about-overview-card,
-  .about-group-card,
-  .index-card,
-  .portal-site-card,
-  .portal-surface-card,
-  .snapshot-card,
-  .empty-state,
-  .history-summary-card,
-  .history-latest-card,
-  .history-release-card,
-  .promoto-hero,
-  .promoto-metric-card,
-  .promoto-filters,
-  .promoto-card,
-  .promoto-state,
-  .promoto-meta-card {
+.portal-section,
+.portal-group-card,
+.catalog-section,
+.about-section,
+.about-overview-card,
+.about-group-card,
+.index-card,
+.portal-site-card,
+.portal-surface-card,
+.snapshot-card,
+.empty-state,
+.history-summary-card,
+.history-latest-card,
+.history-release-card,
+.promoto-hero,
+.promoto-metric-card,
+.promoto-filters,
+.promoto-card,
+.promoto-state,
+.promoto-meta-card {
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--surface-strong) 96%, transparent) 0%, color-mix(in srgb, var(--surface) 99%, transparent) 100%);
     border: 1px solid var(--line);
     box-shadow: var(--shadow-1);
   }
 
-  .site-header,
   .hero-panel,
-  .portal-section,
-  .portal-group-card,
-  .catalog-section,
-  .about-section,
-  .index-card,
-  .portal-site-card,
-  .portal-surface-card,
-  .snapshot-card,
-  .empty-state,
-  .history-summary-card,
-  .history-latest-card,
-  .history-release-card,
-  .promoto-hero,
-  .promoto-metric-card,
-  .promoto-filters,
-  .promoto-card,
-  .promoto-state,
-  .promoto-meta-card,
-  .about-overview-card,
-  .about-group-card {
+.portal-section,
+.portal-group-card,
+.catalog-section,
+.about-section,
+.index-card,
+.portal-site-card,
+.portal-surface-card,
+.snapshot-card,
+.empty-state,
+.history-summary-card,
+.history-latest-card,
+.history-release-card,
+.promoto-hero,
+.promoto-metric-card,
+.promoto-filters,
+.promoto-card,
+.promoto-state,
+.promoto-meta-card,
+.about-overview-card,
+.about-group-card {
     border-radius: var(--radius-md);
   }
 
-  .site-header {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 16px 18px;
-    margin-bottom: 24px;
-  }
-
-  .brand-mark {
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--ring);
-    background: var(--bg);
-    color: var(--accent);
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 900;
-    line-height: 1;
-    box-shadow: var(--shadow-inset);
-    flex: none;
-  }
-
-  .brand-name,
-  .brand-subtitle {
-    overflow-wrap: anywhere;
-  }
-
-  .brand-name {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-
-  .brand-subtitle {
-    color: var(--muted);
-    font-size: 0.88rem;
-  }
-
-  .site-header-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-left: auto;
-  }
-
-  .header-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--accent-border);
-    background: color-mix(in srgb, var(--surface-strong) 84%, transparent);
-    color: var(--text);
-    transition:
-      transform 180ms ease,
-      border-color 180ms ease,
-      color 180ms ease,
-      background-color 180ms ease;
-  }
-
-  .header-link:hover,
-  .header-link:focus-visible {
-    transform: translateY(-2px);
-    border-color: var(--ring);
-    background: var(--surface-strong);
-    color: var(--accent);
-  }
-
-  .header-link:focus-visible,
   .button:focus-visible,
-  .hero-route-chip:focus-visible,
-  .about-link-chip:focus-visible,
-  .promoto-filter-option input:focus-visible + span,
-  .promoto-search-field input:focus-visible {
+.hero-route-chip:focus-visible,
+.about-link-chip:focus-visible,
+.promoto-filter-option input:focus-visible + span,
+.promoto-search-field input:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
@@ -1563,20 +1480,19 @@
       gap: 36px;
     }
 
-    .site-header,
     .hero-panel,
-    .portal-section,
-    .portal-group-card,
-    .catalog-section,
-    .about-section,
-    .history-release-card,
-    .promoto-hero,
-    .promoto-filters,
-    .promoto-card,
-    .promoto-state,
-    .promoto-meta-card,
-    .about-overview-card,
-    .about-group-card {
+.portal-section,
+.portal-group-card,
+.catalog-section,
+.about-section,
+.history-release-card,
+.promoto-hero,
+.promoto-filters,
+.promoto-card,
+.promoto-state,
+.promoto-meta-card,
+.about-overview-card,
+.about-group-card {
       padding-left: 28px;
       padding-right: 28px;
     }
@@ -1653,20 +1569,19 @@
       --page-width: 2200px;
     }
 
-    .site-header,
     .hero-panel,
-    .portal-section,
-    .portal-group-card,
-    .catalog-section,
-    .about-section,
-    .history-release-card,
-    .promoto-hero,
-    .promoto-filters,
-    .promoto-card,
-    .promoto-state,
-    .promoto-meta-card,
-    .about-overview-card,
-    .about-group-card {
+.portal-section,
+.portal-group-card,
+.catalog-section,
+.about-section,
+.history-release-card,
+.promoto-hero,
+.promoto-filters,
+.promoto-card,
+.promoto-state,
+.promoto-meta-card,
+.about-overview-card,
+.about-group-card {
       padding-left: 32px;
       padding-right: 32px;
     }
@@ -1784,43 +1699,29 @@
       padding-top: 20px;
     }
 
-    .site-header,
     .hero-panel,
-    .portal-section,
-    .portal-group-card,
-    .catalog-section,
-    .about-section,
-    .index-card,
-    .portal-site-card,
-    .portal-surface-card,
-    .snapshot-card,
-    .empty-state,
-    .history-summary-card,
-    .history-latest-card,
-    .history-release-card,
-    .promoto-hero,
-    .promoto-metric-card,
-    .promoto-filters,
-    .promoto-card,
-    .promoto-state,
-    .promoto-meta-card,
-    .about-overview-card,
-    .about-group-card {
+.portal-section,
+.portal-group-card,
+.catalog-section,
+.about-section,
+.index-card,
+.portal-site-card,
+.portal-surface-card,
+.snapshot-card,
+.empty-state,
+.history-summary-card,
+.history-latest-card,
+.history-release-card,
+.promoto-hero,
+.promoto-metric-card,
+.promoto-filters,
+.promoto-card,
+.promoto-state,
+.promoto-meta-card,
+.about-overview-card,
+.about-group-card {
       padding-left: 18px;
       padding-right: 18px;
-    }
-
-    .site-header {
-      align-items: flex-start;
-    }
-
-    .site-header-actions {
-      width: 100%;
-      margin-left: 0;
-    }
-
-    .header-link {
-      width: 100%;
     }
 
     .hero-copy h1,
@@ -1879,25 +1780,34 @@
     }
 
     .button:hover,
-    .button:focus-visible,
-    .header-link:hover,
-    .header-link:focus-visible,
-    .hero-route-chip:hover,
-    .hero-route-chip:focus-visible,
-    .about-link-chip:hover,
-    .about-link-chip:focus-visible,
-    .portal-site-card:hover,
-    .portal-site-card:focus-within,
-    .portal-surface-card:hover,
-    .portal-surface-card:focus-within,
-    .index-card:hover,
-    .index-card:focus-within,
-    .snapshot-card:hover,
-    .history-release-card:hover,
-    .promoto-card:hover,
-    .promoto-card:focus-within,
-    .promoto-filter-option:hover span {
+.button:focus-visible,
+.hero-route-chip:hover,
+.hero-route-chip:focus-visible,
+.about-link-chip:hover,
+.about-link-chip:focus-visible,
+.portal-site-card:hover,
+.portal-site-card:focus-within,
+.portal-surface-card:hover,
+.portal-surface-card:focus-within,
+.index-card:hover,
+.index-card:focus-within,
+.snapshot-card:hover,
+.history-release-card:hover,
+.promoto-card:hover,
+.promoto-card:focus-within,
+.promoto-filter-option:hover span {
       transform: none;
     }
   }
+}
+
+/* The shared Hagilight header, mapped to this site's tokens. */
+.hagilight-header {
+  --hagilight-header-bg: var(--surface);
+  --hagilight-header-color: var(--text);
+  --hagilight-header-border: var(--line);
+  --hagilight-header-accent: var(--primary);
+  --hagilight-header-accent-color: var(--primary-foreground);
+  --hagilight-header-radius: var(--radius-sm);
+  --hagilight-header-width: var(--page-width);
 }

@@ -1,13 +1,22 @@
 ---
-// Sets the `dark` class on <html> from the visitor's prefers-color-scheme, before first paint.
+// Sets the `dark` class on <html> before first paint: the choice the visitor made with the shared header's theme
+// button (stored under index-theme), else the visitor's prefers-color-scheme.
 // The page is marked `dark` by default, so visitors without JavaScript keep the dark look.
 ---
 
 <script is:inline>
   (function () {
+    var key = 'index-theme';
     var media = window.matchMedia('(prefers-color-scheme: dark)');
     function apply() {
-      document.documentElement.classList.toggle('dark', media.matches);
+      var stored = null;
+      try {
+        stored = localStorage.getItem(key);
+      } catch (error) {
+        stored = null;
+      }
+      var dark = stored === 'light' || stored === 'dark' ? stored === 'dark' : media.matches;
+      document.documentElement.classList.toggle('dark', dark);
     }
     apply();
     media.addEventListener('change', apply);
